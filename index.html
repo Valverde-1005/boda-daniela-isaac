@@ -487,12 +487,12 @@
 
         <!-- GENERADOR DE ENLACES PARA LOS NOVIOS (Solo visible si agregan ?crear=1 al enlace) -->
         <section id="adminLinkGenerator" class="hidden px-6 py-8 bg-charcoal text-cream border-t-4 border-gold">
-            <div class="text-center mb-4">
+            <div class="text-center mb-5">
                 <span class="text-[10px] uppercase tracking-[0.25em] text-gold font-semibold block mb-1">Herramienta de Novios</span>
                 <h3 class="font-serif text-2xl text-white">Crear Enlace Personalizado</h3>
-                <p class="text-xs text-gray-300 mt-1">Escribe los nombres de la pareja o familia separados por comas.</p>
+                <p class="text-xs text-gray-300 mt-1">Escribe los nombres separados por comas o usa tu lista precargada abajo.</p>
             </div>
-            <div class="space-y-3">
+            <div class="space-y-3 mb-8">
                 <input type="text" id="adminNamesInput" placeholder="Ej: Carlos Pérez, Ana Gómez, Sofía Pérez" 
                        class="w-full bg-white/10 border border-gold/40 rounded-xl px-4 py-3 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-gold">
                 <button type="button" onclick="generateCustomInviteLink()" 
@@ -500,6 +500,17 @@
                     Generar y Copiar Enlace
                 </button>
                 <div id="generatedLinkBox" class="hidden p-3 bg-black/40 rounded-xl border border-white/10 break-all text-[11px] text-gold-light">
+                </div>
+            </div>
+
+            <!-- Lista Precargada de Invitados -->
+            <div class="border-t border-white/15 pt-6">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-serif text-lg text-gold">Lista de Invitados (<span id="totalGroupsCount">0</span>)</h4>
+                    <span class="text-[10px] text-gray-400">Clic para copiar</span>
+                </div>
+                <div id="preloadedGuestsList" class="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
+                    <!-- Generado automáticamente por JS -->
                 </div>
             </div>
         </section>
@@ -610,6 +621,7 @@
             // Mostrar herramienta de creación si entran con ?crear=1
             if (isAdmin === '1') {
                 document.getElementById('adminLinkGenerator').classList.remove('hidden');
+                renderPreloadedGuestList();
             }
 
             if (rawGuests && rawGuests.trim() !== '') {
@@ -695,13 +707,114 @@
             box.classList.remove('hidden');
 
             // Copiar al portapapeles
+            copyTextToClipboard(finalUrl, "¡Enlace personalizado copiado!");
+        }
+
+        function copyTextToClipboard(text, successMsg) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(finalUrl).then(() => {
-                    showToast("¡Enlace personalizado copiado!");
-                }).catch(() => fallbackCopy(finalUrl));
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(successMsg);
+                }).catch(() => fallbackCopy(text));
             } else {
-                fallbackCopy(finalUrl);
+                fallbackCopy(text);
             }
+        }
+
+        // Lista precargada de grupos de invitados
+        const preloadedGroups = [
+            "Papi, Mami, Fau, Moi",
+            "Ross",
+            "Andrey",
+            "Abuela",
+            "Marlon",
+            "Tata, Tita",
+            "Nanda, Jhonito",
+            "Erick, Katy, Charlie",
+            "Leo, Isa, Leo",
+            "Balles, Su",
+            "Mario, Ana",
+            "Angelo",
+            "Maylin",
+            "Musculoso, Jake",
+            "Fulvio, Zaida",
+            "Maribel, Santiago",
+            "Nela, Randall",
+            "Pucho, Adri",
+            "Firu, Yendry",
+            "Perro, Karla",
+            "Tony",
+            "Josué",
+            "Olman",
+            "Mela",
+            "Luis",
+            "Naty, Andy",
+            "Fernando, Gabriela",
+            "Tatiana B., Peque",
+            "D. Daniel, Daniela",
+            "Mauricio",
+            "D. Rosita",
+            "D Fernando, Esposa, D Fernando",
+            "Doña Tu",
+            "D. Carlos",
+            "Tío Ever, Madrina, Dereck",
+            "Cheta, Padrino",
+            "T Eduardo, T Heidy",
+            "Tatiana",
+            "María José",
+            "José",
+            "Shirley",
+            "Pablo",
+            "Desireth",
+            "Mile",
+            "Andrey, Mile",
+            "Ariana",
+            "Valeria",
+            "Kevin Q",
+            "Andrey",
+            "Eduardo",
+            "Marisol, Fiorella",
+            "Anthony, Tonito, Valentina",
+            "Kenneth, Carmelita, Alejandro, Santiago",
+            "Susan, Luis, Kiara, Joshua",
+            "Katherine, Silvia, Thiago, Hilly"
+        ];
+
+        function renderPreloadedGuestList() {
+            const container = document.getElementById('preloadedGuestsList');
+            const countSpan = document.getElementById('totalGroupsCount');
+            if (!container) return;
+
+            countSpan.innerText = preloadedGroups.length;
+            container.innerHTML = '';
+
+            const baseUrl = window.location.origin + window.location.pathname;
+
+            preloadedGroups.forEach((group, index) => {
+                const members = group.split(',').map(m => m.trim()).filter(Boolean);
+                const fullUrl = `${baseUrl}?invitados=${encodeURIComponent(group)}`;
+                
+                const row = document.createElement('div');
+                row.className = "bg-white/5 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2";
+                row.innerHTML = `
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2">
+                            <span class="text-[10px] text-gold font-bold">#${index + 1}</span>
+                            <p class="text-xs font-medium text-white truncate">${group}</p>
+                        </div>
+                        <span class="text-[10px] text-gray-400">${members.length} ${members.length === 1 ? 'pase' : 'pases'}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <a href="${fullUrl}" target="_blank" title="Vista previa" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 text-xs transition-colors">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <button type="button" onclick="copyTextToClipboard('${fullUrl}', 'Enlace copiado: ${group.replace(/'/g, "\\'")}')" 
+                                class="px-3 py-2 rounded-lg bg-gold hover:bg-gold-dark text-charcoal font-semibold text-[11px] transition-colors flex items-center gap-1">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
         }
 
         // Ejecutar al cargar la página
