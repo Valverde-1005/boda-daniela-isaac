@@ -128,7 +128,7 @@
                 "Hay momentos en la vida que son especiales por sí solos, compartirlos con las personas que quieres los convierte en inolvidables."
             </p>
 
-            <!-- Tarjeta Dinámica de Pase Personalizado (Se llena si viene ?invitados= en el link) -->
+            <!-- Tarjeta Dinámica de Pase Personalizado (Se llena si viene #invitados= o ?invitados= en el link) -->
             <div id="personalized-banner" class="hidden max-w-xl mx-auto mb-8 bg-black/45 backdrop-blur-md border border-gold/60 rounded-2xl p-5 sm:p-6 shadow-2xl">
                 <p class="text-[11px] uppercase tracking-[0.25em] text-gold mb-2 font-medium">
                     Pase Especial Reservado Para
@@ -457,7 +457,7 @@
             </div>
 
             <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-sand">
-                <!-- MODO A: Formulario Personalizado (Cuando viene ?invitados= en la URL) -->
+                <!-- MODO A: Formulario Personalizado (Cuando viene #invitados= o ?invitados= en la URL) -->
                 <div id="rsvp-personalized-mode" class="hidden space-y-6">
                     <div class="bg-ivory border border-gold/30 rounded-2xl p-4 text-center">
                         <p class="text-xs text-taupe">Marca las personas de tu invitación que asistirán:</p>
@@ -797,7 +797,7 @@
         updateCountdown();
 
         // ------------------------------------------
-        // 3. PARÁMETROS URL: INVITADOS PERSONALIZADOS & ADMIN
+        // 3. PARÁMETROS URL Y HASH: INVITADOS PERSONALIZADOS & ADMIN
         // ------------------------------------------
         let currentGuestsArray = [];
 
@@ -809,19 +809,35 @@
             return `${allButLast} y ${last}`;
         }
 
-        function initPersonalization() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const invitadosParam = urlParams.get('invitados');
-            const crearParam = urlParams.get('crear');
+        function getParameterFromUrlOrHash(paramName) {
+            // 1. Revisar en ?paramName=...
+            const searchParams = new URLSearchParams(window.location.search);
+            if (searchParams.has(paramName)) {
+                return searchParams.get(paramName);
+            }
+            // 2. Revisar en #paramName=... (inmune a redirecciones de GitHub Pages)
+            const rawHash = window.location.hash.replace(/^#/, '');
+            if (rawHash) {
+                const hashParams = new URLSearchParams(rawHash);
+                if (hashParams.has(paramName)) {
+                    return hashParams.get(paramName);
+                }
+            }
+            return null;
+        }
 
-            // Activar panel de novios si viene ?crear=1
+        function initPersonalization() {
+            const invitadosParam = getParameterFromUrlOrHash('invitados');
+            const crearParam = getParameterFromUrlOrHash('crear');
+
+            // Activar panel de novios si viene ?crear=1 o #crear=1
             if (crearParam === '1') {
                 const adminSection = document.getElementById('admin-link-generator');
                 adminSection.classList.remove('hidden');
                 renderPreloadedAdminList();
             }
 
-            // Personalizar portada y RSVP si viene ?invitados=Nombre1,Nombre2
+            // Personalizar portada y RSVP si viene #invitados=Nombre1,Nombre2 o ?invitados=Nombre1,Nombre2
             if (invitadosParam && invitadosParam.trim() !== '') {
                 currentGuestsArray = invitadosParam
                     .split(',')
@@ -849,7 +865,7 @@
                     const listContainer = document.getElementById('individual-guests-list');
                     listContainer.innerHTML = '';
 
-                    currentGuestsArray.forEach((guest, idx) => {
+                    currentGuestsArray.forEach((guest) => {
                         const item = document.createElement('label');
                         item.className = "flex items-center justify-between p-3 bg-white rounded-xl border border-sand cursor-pointer hover:border-gold transition";
                         item.innerHTML = `
@@ -862,6 +878,11 @@
                         listContainer.appendChild(item);
                     });
                 }
+            } else {
+                // Restablecer modo general si no hay invitados en el hash
+                document.getElementById('personalized-banner').classList.add('hidden');
+                document.getElementById('rsvp-personalized-mode').classList.add('hidden');
+                document.getElementById('rsvp-general-mode').classList.remove('hidden');
             }
         }
 
@@ -933,12 +954,16 @@
         // 5. HERRAMIENTAS DEL PANEL DE NOVIOS (?crear=1)
         // ------------------------------------------
         function getBaseUrl() {
-            return window.location.origin + window.location.pathname;
+            let base = window.location.origin + window.location.pathname;
+            if (!base.endsWith('/') && !base.endsWith('.html')) {
+                base += '/';
+            }
+            return base;
         }
 
         function buildInviteUrl(namesArray) {
             const joined = namesArray.join(',');
-            return `${getBaseUrl()}?invitados=${encodeURIComponent(joined)}`;
+            return `${getBaseUrl()}#invitados=${encodeURIComponent(joined)}`;
         }
 
         function copyTextToClipboard(text) {
@@ -1159,12 +1184,13 @@
             document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
         }
 
-        // Inicializar todo al cargar la ventana
+        // Inicializar todo al cargar la ventana y al cambiar el hash
         window.addEventListener('DOMContentLoaded', () => {
             initPersonalization();
             initPhotoCarousel();
             initScrollAnimations();
         });
+        window.addEventListener('hashchange', initPersonalization);
     </script>
 </body>
 </html>
