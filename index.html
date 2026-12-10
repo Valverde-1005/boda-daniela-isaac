@@ -3,915 +3,945 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitación Digital de Boda - Daniela & Isaac</title>
+    <title>Isaac & Daniela | Nuestra Boda - 14 de Marzo 2027</title>
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display + Montserrat -->
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial/Romántica) & Montserrat (Limpia/Moderna) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
+    <!-- Configuración de paleta de colores y tipografías -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        cream: '#FDFBF7',
-                        sand: '#F4EFEA',
-                        champagne: '#E8DFD8',
-                        gold: {
-                            light: '#E5C89A',
-                            DEFAULT: '#C5A059',
-                            dark: '#9A7A3B'
-                        },
-                        olive: {
-                            light: '#A3B18A',
-                            DEFAULT: '#588157',
-                            dark: '#3A5A40'
-                        },
-                        charcoal: '#2B2B2B',
-                        softgray: '#717171'
-                    },
                     fontFamily: {
-                        serif: ['"Playfair Display"', 'serif'],
-                        sans: ['"Montserrat"', 'sans-serif']
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F5',
+                        sand: '#EFECE6',
+                        sage: '#7A8B76',
+                        sageDark: '#5C6B58',
+                        gold: '#C5A880',
+                        goldDark: '#A68960',
+                        charcoal: '#2C2C2C',
+                        taupe: '#6E6A63'
                     }
                 }
             }
         }
     </script>
+
     <style>
-        .gold-border {
-            border: 1px solid rgba(197, 160, 89, 0.3);
+        /* Estilos personalizados para animaciones suaves y detalles elegantes */
+        body {
+            background-color: #FAF8F5;
+            color: #2C2C2C;
+            overflow-x: hidden;
         }
-        .bg-subtle-pattern {
-            background-color: #FDFBF7;
-            background-image: radial-gradient(#C5A059 0.4px, transparent 0.4px);
-            background-size: 20px 20px;
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.9s ease-out, transform 0.9s ease-out;
         }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-        ::-webkit-scrollbar-track {
-            background: #FDFBF7;
+
+        /* Línea vertical decorativa del itinerario */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 1px;
+            background-color: #C5A880;
+            transform: translateX(-50%);
         }
-        ::-webkit-scrollbar-thumb {
-            background: #C5A059;
-            border-radius: 3px;
+
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 24px;
+            }
+        }
+
+        /* Animación sutil de pulsación para el botón de música */
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .music-playing {
+            animation: pulse-soft 2s infinite ease-in-out;
         }
     </style>
 </head>
-<body class="font-sans bg-sand text-charcoal antialiased selection:bg-gold-light selection:text-white">
+<body class="font-sans antialiased selection:bg-gold selection:text-white">
 
-    <!-- Reproductor de Audio Sutil / Barra Superior -->
-    <header class="fixed top-0 left-0 w-full z-40 bg-cream/90 backdrop-blur-md border-b border-gold/15 px-6 py-3 flex justify-between items-center shadow-sm">
-        <span class="font-serif italic text-lg font-semibold text-gold-dark tracking-wider">D & I</span>
-        <button id="musicToggle" class="flex items-center gap-2 text-[11px] uppercase tracking-widest text-olive-dark hover:text-gold transition-all py-1.5 px-3 rounded-full border border-olive/30 bg-cream">
-            <i id="musicIcon" class="fas fa-music text-gold"></i>
-            <span id="musicText">Música</span>
-        </button>
-    </header>
+    <!-- Reproductor Invisible de YouTube (Teddy Swims - You're Still The One) -->
+    <div id="yt-audio-player" class="hidden pointer-events-none" aria-hidden="true"></div>
 
-    <!-- Pista de Audio de Fondo (Reproductor invisible de YouTube: Teddy Swims - You're Still The One) -->
-    <div id="ytPlayerWrapper" class="fixed -top-96 -left-96 w-1 h-1 opacity-0 pointer-events-none overflow-hidden">
-        <div id="youtubeAudioPlayer"></div>
-    </div>
+    <!-- Botón Flotante de Música Ambiental -->
+    <button id="music-toggle" onclick="toggleMusic()" aria-label="Reproducir o pausar música"
+        class="fixed top-5 right-5 z-50 bg-white/90 backdrop-blur-md border border-gold/40 text-charcoal px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-xs uppercase tracking-widest hover:bg-gold hover:text-white transition-all duration-300">
+        <i id="music-icon" class="fas fa-music text-gold"></i>
+        <span id="music-text" class="hidden sm:inline">Música</span>
+    </button>
 
-    <!-- Contenedor Principal Optimizado para Mobile -->
-    <main class="max-w-md mx-auto relative bg-cream min-h-screen shadow-2xl border-x border-gold/10 pb-16 overflow-hidden">
+    <!-- ========================================== -->
+    <!-- SECCIÓN 1: PORTADA / HERO (PANTALLA COMPLETA) -->
+    <!-- ========================================== -->
+    <header class="relative min-h-screen flex items-center justify-center text-center px-4 py-16 overflow-hidden">
+        <!-- Imagen de fondo con overlay elegante -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Isaac y Daniela" 
+                 onerror="this.src='https://placehold.co/1920x1080/EFECE6/6E6A63?text=Isaac+%26+Daniela'"
+                 class="w-full h-full object-cover object-center scale-105 filter brightness-75">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-ivory"></div>
+        </div>
 
-        <!-- 1. PORTADA / HERO -->
-        <section class="relative pt-24 pb-14 px-6 text-center bg-gradient-to-b from-sand/50 via-cream to-cream">
-            <!-- Adorno botánico delicado -->
-            <div class="w-16 mx-auto mb-5 text-gold opacity-80">
-                <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2">
-                    <path d="M50 90 C50 60 20 40 10 20 C30 20 45 35 50 50 C55 35 70 20 90 20 C80 40 50 60 50 90 Z" />
-                    <circle cx="50" cy="92" r="2" fill="currentColor"/>
-                </svg>
-            </div>
-
-            <span class="text-[11px] uppercase tracking-[0.35em] text-olive-dark font-medium block mb-3">Nuestra Boda</span>
+        <!-- Contenido Principal de Portada -->
+        <div class="relative z-10 max-w-3xl mx-auto text-white mt-8">
+            <p class="uppercase tracking-[0.35em] text-xs sm:text-sm mb-4 text-sand/90 font-light">
+                ¡Nos Casamos!
+            </p>
             
-            <h1 class="font-serif text-5xl text-charcoal font-normal leading-tight mb-3">
-                Daniela <br>
-                <span class="font-serif italic text-gold font-normal text-4xl">&</span> <br>
-                Isaac
+            <h1 class="font-serif text-6xl sm:text-7xl md:text-8xl font-normal tracking-wide mb-4 drop-shadow-sm">
+                Isaac <span class="text-gold italic font-light">&amp;</span> Daniela
             </h1>
-
-            <p class="font-serif italic text-base text-softgray mt-5 mb-8 max-w-xs mx-auto leading-relaxed">
-                "Con el amor como guía y la bendición de nuestras familias, decidimos unir nuestras vidas para siempre."
+            
+            <div class="w-24 h-[1px] bg-gold mx-auto my-6"></div>
+            
+            <p class="font-serif italic text-xl sm:text-2xl text-sand/95 mb-8">
+                "Hay momentos en la vida que son especiales por sí solos, compartirlos con las personas que quieres los convierte en inolvidables."
             </p>
 
-            <!-- TARJETA DE PASE PERSONALIZADO (Se muestra dinámicamente si hay invitados en la URL) -->
-            <div id="personalizedPass" class="hidden my-6 bg-white/90 backdrop-blur-sm p-5 rounded-2xl border border-gold/40 shadow-md relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-gold-light via-gold to-gold-light"></div>
-                <span class="text-[10px] uppercase tracking-[0.25em] text-olive-dark font-semibold block mb-1.5">
+            <!-- Tarjeta Dinámica de Pase Personalizado (Se llena si viene ?invitados= en el link) -->
+            <div id="personalized-banner" class="hidden max-w-xl mx-auto mb-8 bg-black/45 backdrop-blur-md border border-gold/60 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-gold mb-2 font-medium">
                     Pase Especial Reservado Para
-                </span>
-                <div id="guestNamesDisplay" class="font-serif text-xl text-charcoal font-semibold leading-snug mb-2">
-                    <!-- Nombres inyectados por JS -->
-                </div>
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sand text-[11px] text-gold-dark font-medium">
-                    <i class="fas fa-ticket-alt text-xs"></i>
-                    <span id="seatsCountDisplay">Válido por 1 espacio</span>
+                </p>
+                <h2 id="guest-names-display" class="font-serif text-2xl sm:text-3xl text-white font-medium leading-snug mb-2">
+                    <!-- Nombres dinámicos -->
+                </h2>
+                <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/40 rounded-full px-4 py-1 text-xs text-sand">
+                    <i class="fas fa-ticket-alt text-gold"></i>
+                    <span id="guest-count-display">Válido por 2 espacios</span>
                 </div>
             </div>
 
             <!-- Fecha Destacada -->
-            <div class="my-6 py-4 border-y border-gold/20 flex justify-center items-center gap-6">
-                <div class="text-right">
-                    <span class="block text-[10px] uppercase tracking-widest text-softgray">Domingo</span>
-                    <span class="block text-[10px] uppercase tracking-widest text-softgray">Marzo</span>
-                </div>
-                <div class="font-serif text-4xl text-gold-dark font-semibold px-4 border-x border-gold/20">
-                    14
-                </div>
-                <div class="text-left">
-                    <span class="block text-[10px] uppercase tracking-widest text-softgray">2027</span>
-                    <span class="block text-[10px] uppercase tracking-widest text-softgray">2:30 PM</span>
-                </div>
+            <div class="inline-block bg-white/15 backdrop-blur-md border border-white/30 rounded-full px-6 py-2.5 text-sm sm:text-base tracking-[0.2em] uppercase">
+                Domingo • 14 de Marzo, 2027
             </div>
 
-            <!-- Contador Regresivo -->
-            <div class="mt-8">
-                <h2 class="text-[10px] uppercase tracking-[0.25em] text-softgray mb-4">Faltan exactamente</h2>
-                <div id="countdown" class="grid grid-cols-4 gap-2 max-w-xs mx-auto">
-                    <div class="bg-white/80 py-3 px-2 rounded-xl border border-gold/20 shadow-sm">
-                        <span id="days" class="font-serif text-2xl text-gold-dark font-semibold block">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-softgray">Días</span>
-                    </div>
-                    <div class="bg-white/80 py-3 px-2 rounded-xl border border-gold/20 shadow-sm">
-                        <span id="hours" class="font-serif text-2xl text-gold-dark font-semibold block">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-softgray">Horas</span>
-                    </div>
-                    <div class="bg-white/80 py-3 px-2 rounded-xl border border-gold/20 shadow-sm">
-                        <span id="minutes" class="font-serif text-2xl text-gold-dark font-semibold block">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-softgray">Min</span>
-                    </div>
-                    <div class="bg-white/80 py-3 px-2 rounded-xl border border-gold/20 shadow-sm">
-                        <span id="seconds" class="font-serif text-2xl text-gold-dark font-semibold block">00</span>
-                        <span class="text-[9px] uppercase tracking-wider text-softgray">Seg</span>
-                    </div>
-                </div>
+            <!-- Indicador de desplazamiento -->
+            <div class="mt-12 animate-bounce">
+                <a href="#cuenta-regresiva" aria-label="Bajar a detalles" class="text-white/80 hover:text-white transition">
+                    <i class="fas fa-chevron-down text-xl"></i>
+                </a>
             </div>
-        </section>
-
-        <!-- SEPARADOR -->
-        <div class="flex items-center justify-center my-2">
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-            <i class="fas fa-heart text-gold text-[10px] mx-3 opacity-70"></i>
-            <div class="h-[1px] w-12 bg-gold/25"></div>
         </div>
+    </header>
 
-        <!-- 2. UBICACIONES CON NAVEGACIÓN -->
-        <section class="px-6 py-10">
-            <div class="text-center mb-8">
-                <span class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-medium block mb-1">Dónde & Cuándo</span>
-                <h2 class="font-serif text-3xl text-charcoal">Ubicaciones</h2>
-            </div>
-
-            <div class="space-y-6">
-                <!-- Iglesia / Ceremonia -->
-                <div class="bg-sand/40 p-6 rounded-2xl border border-gold/20 text-center shadow-sm">
-                    <div class="w-10 h-10 bg-cream text-gold-dark rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm border border-gold/20">
-                        <i class="fas fa-church text-base"></i>
-                    </div>
-                    <span class="text-[10px] uppercase tracking-widest text-olive-dark font-medium block mb-1">Ceremonia Religiosa</span>
-                    <h3 class="font-serif text-2xl text-charcoal mb-1">Iglesia Nuestra Señora de la Asunción</h3>
-                    <p class="text-xs font-medium text-gold-dark mb-1">Templo Antiguo de San Pablo</p>
-                    <p class="text-xs text-softgray mb-4 leading-relaxed">
-                        San Pablo de Heredia, Costa Rica<br>
-                        <strong class="text-charcoal">Hora:</strong> 2:30 PM
-                    </p>
-                    <div class="flex gap-2 justify-center">
-                        <a href="https://waze.com/ul/hd1u0y73tm" target="_blank" class="w-full bg-white hover:bg-sky-600 hover:text-white text-charcoal text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl border border-gold/30 transition-all shadow-sm flex items-center justify-center gap-2 font-medium">
-                            <i class="fab fa-waze text-sky-500 text-sm"></i> Abrir en Waze
-                        </a>
-                    </div>
+    <!-- ========================================== -->
+    <!-- SECCIÓN 2: CUENTA REGRESIVA EN TIEMPO REAL -->
+    <!-- ========================================== -->
+    <section id="cuenta-regresiva" class="py-16 sm:py-20 px-4 bg-ivory relative">
+        <div class="max-w-4xl mx-auto text-center fade-in-up">
+            <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Faltan tan solo</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2 mb-10">Para el Gran Día</h2>
+            
+            <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-2xl mx-auto">
+                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="days" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Días</span>
                 </div>
-
-                <!-- Salón / Recepción -->
-                <div class="bg-sand/40 p-6 rounded-2xl border border-gold/20 text-center shadow-sm">
-                    <div class="w-10 h-10 bg-cream text-gold-dark rounded-full flex items-center justify-center mx-auto mb-3 shadow-sm border border-gold/20">
-                        <i class="fas fa-glass-cheers text-base"></i>
-                    </div>
-                    <span class="text-[10px] uppercase tracking-widest text-olive-dark font-medium block mb-1">Recepción & Fiesta</span>
-                    <h3 class="font-serif text-2xl text-charcoal mb-1">Tierra Nueva</h3>
-                    <p class="text-xs font-medium text-gold-dark mb-1">Centro de Eventos</p>
-                    <p class="text-xs text-softgray mb-4 leading-relaxed">
-                        Heredia, Costa Rica<br>
-                        <strong class="text-charcoal">Hora sugerida:</strong> 4:00 PM
-                    </p>
-                    <div class="flex gap-2 justify-center">
-                        <a href="https://waze.com/ul/hd1u0yy9y3" target="_blank" class="w-full bg-white hover:bg-sky-600 hover:text-white text-charcoal text-[11px] uppercase tracking-wider py-3 px-4 rounded-xl border border-gold/30 transition-all shadow-sm flex items-center justify-center gap-2 font-medium">
-                            <i class="fab fa-waze text-sky-500 text-sm"></i> Abrir en Waze
-                        </a>
-                    </div>
+                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="hours" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Horas</span>
+                </div>
+                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="minutes" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Minutos</span>
+                </div>
+                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="seconds" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Segundos</span>
                 </div>
             </div>
-        </section>
-
-        <!-- SEPARADOR -->
-        <div class="flex items-center justify-center my-2">
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-            <i class="fas fa-clock text-gold text-[10px] mx-3 opacity-70"></i>
-            <div class="h-[1px] w-12 bg-gold/25"></div>
         </div>
+    </section>
 
-        <!-- 3. ITINERARIO INTERACTIVO -->
-        <section class="px-6 py-10">
-            <div class="text-center mb-8">
-                <span class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-medium block mb-1">Paso a Paso</span>
-                <h2 class="font-serif text-3xl text-charcoal">Itinerario del Día</h2>
-                <p class="text-[11px] text-softgray italic mt-1">(Horarios de recepción referenciales · Sujetos a confirmación)</p>
+    <!-- ========================================== -->
+    <!-- SECCIÓN 3: CEREMONIA Y RECEPCIÓN (WAZE)     -->
+    <!-- ========================================== -->
+    <section class="py-16 sm:py-24 px-4 bg-sand/60">
+        <div class="max-w-5xl mx-auto fade-in-up">
+            <div class="text-center mb-14">
+                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Dónde &amp; Cuándo</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Ceremonia &amp; Recepción</h2>
+                <p class="text-sm text-taupe mt-3 max-w-lg mx-auto">
+                    Con la bendición de Dios y nuestros padres, tenemos el honor de invitarles a celebrar nuestra unión.
+                </p>
             </div>
 
-            <div class="relative border-l border-gold/30 ml-4 pl-6 space-y-6 my-4">
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Tarjeta Ceremonia -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-sand text-center flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-6 text-goldDark text-2xl">
+                            <i class="fas fa-church"></i>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Ceremonia Religiosa</span>
+                        <h3 class="font-serif text-3xl text-charcoal mt-2 mb-3">Templo Antiguo de San Pablo</h3>
+                        <p class="text-sm text-taupe leading-relaxed mb-4">
+                            San Pablo de Heredia, Costa Rica
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-charcoal font-medium text-sm bg-ivory px-4 py-2 rounded-full border border-sand mb-6">
+                            <i class="far fa-clock text-goldDark"></i>
+                            <span>2:30 PM (Puntual)</span>
+                        </div>
+                    </div>
+                    
+                    <a href="https://waze.com/ul?q=Templo%20Antiguo%20de%20San%20Pablo%20de%20Heredia&navigate=yes" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-white text-xs uppercase tracking-widest py-3.5 px-6 rounded-full hover:bg-goldDark transition-colors">
+                        <i class="fab fa-waze text-base"></i>
+                        <span>Abrir en Waze</span>
+                    </a>
+                </div>
+
+                <!-- Tarjeta Recepción -->
+                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-sand text-center flex flex-col justify-between hover:shadow-md transition-shadow">
+                    <div>
+                        <div class="w-16 h-16 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-6 text-goldDark text-2xl">
+                            <i class="fas fa-champagne-glasses"></i>
+                        </div>
+                        <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Recepción &amp; Fiesta</span>
+                        <h3 class="font-serif text-3xl text-charcoal mt-2 mb-3">Centro de Eventos Tierra Nueva</h3>
+                        <p class="text-sm text-taupe leading-relaxed mb-4">
+                            Heredia, Costa Rica
+                        </p>
+                        <div class="inline-flex items-center gap-2 text-charcoal font-medium text-sm bg-ivory px-4 py-2 rounded-full border border-sand mb-6">
+                            <i class="far fa-clock text-goldDark"></i>
+                            <span>4:00 PM — Al finalizar la ceremonia</span>
+                        </div>
+                    </div>
+                    
+                    <a href="https://waze.com/ul?q=Centro%20de%20Eventos%20Tierra%20Nueva%20Heredia&navigate=yes" 
+                       target="_blank" rel="noopener noreferrer"
+                       class="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-white text-xs uppercase tracking-widest py-3.5 px-6 rounded-full hover:bg-goldDark transition-colors">
+                        <i class="fab fa-waze text-base"></i>
+                        <span>Abrir en Waze</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCIÓN 4: ITINERARIO DEL DÍA              -->
+    <!-- ========================================== -->
+    <section class="py-16 sm:py-24 px-4 bg-ivory">
+        <div class="max-w-3xl mx-auto fade-in-up">
+            <div class="text-center mb-14">
+                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Minuto a Minuto</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Itinerario del Día</h2>
+            </div>
+
+            <div class="relative timeline-line space-y-10">
                 <!-- Evento 1 -->
-                <div class="relative">
-                    <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 bg-gold rounded-full border-2 border-cream"></span>
-                    <span class="text-[11px] font-semibold text-gold-dark block uppercase tracking-wider">2:30 PM</span>
-                    <h4 class="font-serif text-lg text-charcoal font-medium">Ceremonia Religiosa</h4>
-                    <p class="text-xs text-softgray">Templo Antiguo de San Pablo de Heredia.</p>
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
+                    <div class="md:w-5/12 md:text-right md:pr-8">
+                        <span class="text-goldDark font-semibold text-sm tracking-wider">2:30 PM</span>
+                        <h4 class="font-serif text-2xl text-charcoal">Ceremonia Religiosa</h4>
+                        <p class="text-xs text-taupe mt-1">Templo Antiguo de San Pablo</p>
+                    </div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-gold border-4 border-ivory transform md:-translate-x-1/2 flex items-center justify-center shadow"></div>
+                    <div class="md:w-5/12 md:pl-8 hidden md:block">
+                        <i class="fas fa-rings-wedding text-sage/60 text-xl"></i>
+                    </div>
                 </div>
 
                 <!-- Evento 2 -->
-                <div class="relative">
-                    <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 bg-olive rounded-full border-2 border-cream"></span>
-                    <span class="text-[11px] font-semibold text-gold-dark block uppercase tracking-wider">3:45 PM</span>
-                    <h4 class="font-serif text-lg text-charcoal font-medium">Traslado a Recepción</h4>
-                    <p class="text-xs text-softgray">Salida hacia Centro de Eventos Tierra Nueva.</p>
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
+                    <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
+                        <i class="fas fa-cocktail text-sage/60 text-xl"></i>
+                    </div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-sage border-4 border-ivory transform md:-translate-x-1/2 shadow"></div>
+                    <div class="md:w-5/12 md:pl-8">
+                        <span class="text-goldDark font-semibold text-sm tracking-wider">4:00 PM</span>
+                        <h4 class="font-serif text-2xl text-charcoal">Cóctel de Bienvenida</h4>
+                        <p class="text-xs text-taupe mt-1">Centro de Eventos Tierra Nueva</p>
+                    </div>
                 </div>
 
                 <!-- Evento 3 -->
-                <div class="relative">
-                    <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 bg-gold rounded-full border-2 border-cream"></span>
-                    <span class="text-[11px] font-semibold text-gold-dark block uppercase tracking-wider">4:00 PM</span>
-                    <h4 class="font-serif text-lg text-charcoal font-medium">Cóctel de Bienvenida y Fotos</h4>
-                    <p class="text-xs text-softgray">Recepción de invitados y sesión fotográfica.</p>
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
+                    <div class="md:w-5/12 md:text-right md:pr-8">
+                        <span class="text-goldDark font-semibold text-sm tracking-wider">5:30 PM</span>
+                        <h4 class="font-serif text-2xl text-charcoal">Entrada de los Novios &amp; Brindis</h4>
+                        <p class="text-xs text-taupe mt-1">Primer baile y palabras especiales</p>
+                    </div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-gold border-4 border-ivory transform md:-translate-x-1/2 shadow"></div>
+                    <div class="md:w-5/12 md:pl-8 hidden md:block">
+                        <i class="fas fa-heart text-sage/60 text-xl"></i>
+                    </div>
                 </div>
 
                 <!-- Evento 4 -->
-                <div class="relative">
-                    <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 bg-olive rounded-full border-2 border-cream"></span>
-                    <span class="text-[11px] font-semibold text-gold-dark block uppercase tracking-wider">5:15 PM</span>
-                    <h4 class="font-serif text-lg text-charcoal font-medium">Entrada de los Novios y Brindis</h4>
-                    <p class="text-xs text-softgray">Palabras de bienvenida y brindis oficial.</p>
-                </div>
-
-                <!-- Evento 5 -->
-                <div class="relative">
-                    <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 bg-gold rounded-full border-2 border-cream"></span>
-                    <span class="text-[11px] font-semibold text-gold-dark block uppercase tracking-wider">6:00 PM</span>
-                    <h4 class="font-serif text-lg text-charcoal font-medium">Cena</h4>
-                    <p class="text-xs text-softgray">Banquete principal en Tierra Nueva.</p>
-                </div>
-
-                <!-- Evento 6 -->
-                <div class="relative">
-                    <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 bg-olive rounded-full border-2 border-cream"></span>
-                    <span class="text-[11px] font-semibold text-gold-dark block uppercase tracking-wider">7:30 PM</span>
-                    <h4 class="font-serif text-lg text-charcoal font-medium">Primer Baile y Fiesta</h4>
-                    <p class="text-xs text-softgray">Apertura de pista y celebración.</p>
+                <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
+                    <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
+                        <i class="fas fa-utensils text-sage/60 text-xl"></i>
+                    </div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-sage border-4 border-ivory transform md:-translate-x-1/2 shadow"></div>
+                    <div class="md:w-5/12 md:pl-8">
+                        <span class="text-goldDark font-semibold text-sm tracking-wider">6:30 PM</span>
+                        <h4 class="font-serif text-2xl text-charcoal">Cena &amp; Celebración</h4>
+                        <p class="text-xs text-taupe mt-1">¡A disfrutar y bailar juntos!</p>
+                    </div>
                 </div>
             </div>
-        </section>
-
-        <!-- SEPARADOR -->
-        <div class="flex items-center justify-center my-2">
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-            <i class="fas fa-user-tie text-gold text-[10px] mx-3 opacity-70"></i>
-            <div class="h-[1px] w-12 bg-gold/25"></div>
         </div>
+    </section>
 
-        <!-- 4. CÓDIGO DE VESTIMENTA & PALETA -->
-        <section class="px-6 py-10 bg-sand/30">
-            <div class="text-center mb-6">
-                <span class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-medium block mb-1">Dress Code</span>
-                <h2 class="font-serif text-3xl text-charcoal">Código de Vestimenta</h2>
-            </div>
-
-            <div class="bg-cream p-6 rounded-2xl border border-gold/20 text-center shadow-sm">
-                <div class="w-10 h-10 bg-sand text-charcoal rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i class="fas fa-user-tie text-base"></i>
+    <!-- ========================================== -->
+    <!-- SECCIÓN 5: CÓDIGO DE VESTIMENTA & REGALOS  -->
+    <!-- ========================================== -->
+    <section class="py-16 sm:py-24 px-4 bg-sand/60">
+        <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 fade-in-up">
+            
+            <!-- Código de Vestimenta -->
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-sand shadow-sm text-center">
+                <div class="w-14 h-14 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-5 text-goldDark text-xl">
+                    <i class="fas fa-user-tie"></i>
                 </div>
-                <h3 class="font-serif text-xl text-gold-dark font-semibold mb-2">Formal</h3>
-                <p class="text-xs text-softgray leading-relaxed mb-6">
-                    Sugerimos traje formal para caballeros y vestido elegante para damas. Nos encantará compartir este día tan especial con ustedes.
+                <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Etiqueta</span>
+                <h3 class="font-serif text-3xl text-charcoal mt-1 mb-3">Código de Vestimenta</h3>
+                <p class="font-medium text-charcoal text-base mb-2">Formal</p>
+                <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-6">
+                    Nos encantaría verles lucir elegantes en este día tan especial. Agradecemos reservar el color blanco y beige claro exclusivamente para la novia.
                 </p>
-
-                <!-- Paleta de colores visual -->
-                <span class="text-[10px] uppercase tracking-widest text-charcoal/60 block mb-3 font-medium">Paleta Sugerida</span>
-                <div class="flex justify-center items-center gap-3">
-                    <div class="text-center">
-                        <div class="w-8 h-8 rounded-full bg-[#FAF8F5] border border-gray-300 mx-auto shadow-inner mb-1"></div>
-                        <span class="text-[9px] text-softgray">Crema</span>
-                    </div>
-                    <div class="text-center">
-                        <div class="w-8 h-8 rounded-full bg-[#E5C89A] mx-auto shadow-inner mb-1"></div>
-                        <span class="text-[9px] text-softgray">Dorado</span>
-                    </div>
-                    <div class="text-center">
-                        <div class="w-8 h-8 rounded-full bg-[#588157] mx-auto shadow-inner mb-1"></div>
-                        <span class="text-[9px] text-softgray">Oliva</span>
-                    </div>
-                    <div class="text-center">
-                        <div class="w-8 h-8 rounded-full bg-[#3A5A40] mx-auto shadow-inner mb-1"></div>
-                        <span class="text-[9px] text-softgray">Bosque</span>
-                    </div>
-                    <div class="text-center">
-                        <div class="w-8 h-8 rounded-full bg-[#2B2B2B] mx-auto shadow-inner mb-1"></div>
-                        <span class="text-[9px] text-softgray">Oscuro</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SEPARADOR -->
-        <div class="flex items-center justify-center my-2">
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-            <i class="fas fa-gift text-gold text-[10px] mx-3 opacity-70"></i>
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-        </div>
-
-        <!-- 5. MESA DE REGALOS (Lluvia de Sobres / Baúl) -->
-        <section class="px-6 py-10">
-            <div class="text-center mb-6">
-                <span class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-medium block mb-1">Sugerencia</span>
-                <h2 class="font-serif text-3xl text-charcoal">Mesa de Regalos</h2>
-            </div>
-
-            <div class="bg-sand/40 p-6 rounded-2xl border border-gold/20 shadow-sm text-center">
-                <div class="w-12 h-12 bg-cream text-gold-dark rounded-full flex items-center justify-center mx-auto mb-3 border border-gold/20 shadow-sm">
-                    <i class="fas fa-envelope-open-text text-lg"></i>
-                </div>
-                <h3 class="font-serif text-xl font-semibold text-charcoal mb-2">Lluvia de Sobres</h3>
-                <p class="text-xs text-softgray leading-relaxed mb-4">
-                    El mejor regalo es contar con tu presencia en este día tan especial. Si deseas tener un detalle con nosotros, contaremos con un <strong class="text-charcoal font-medium">baúl en la recepción</strong> donde podrás depositar un sobrecito con efectivo para ayudarnos a construir nuestro nuevo hogar y luna de miel.
-                </p>
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream border border-gold/20 text-[10px] uppercase tracking-widest text-gold-dark font-medium">
-                    <i class="fas fa-heart text-[9px]"></i> ¡Muchas gracias!
-                </div>
-            </div>
-        </section>
-
-        <!-- SEPARADOR -->
-        <div class="flex items-center justify-center my-2">
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-            <i class="fas fa-camera text-gold text-[10px] mx-3 opacity-70"></i>
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-        </div>
-
-        <!-- 6. GALERÍA DE FOTOS -->
-        <section class="px-6 py-10">
-            <div class="text-center mb-6">
-                <span class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-medium block mb-1">Momentos</span>
-                <h2 class="font-serif text-3xl text-charcoal">Nuestra Historia</h2>
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-                <div class="aspect-square rounded-xl overflow-hidden bg-sand cursor-pointer group shadow-sm relative" onclick="openModal('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800')">
-                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=400" alt="Daniela e Isaac" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
-                        <i class="fas fa-expand text-base"></i>
-                    </div>
-                </div>
-
-                <div class="aspect-square rounded-xl overflow-hidden bg-sand cursor-pointer group shadow-sm relative" onclick="openModal('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800')">
-                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=400" alt="Daniela e Isaac" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
-                        <i class="fas fa-expand text-base"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- LIGHTBOX MODAL DE FOTOS -->
-        <div id="imageModal" class="fixed inset-0 z-50 bg-black/90 hidden backdrop-blur-sm flex items-center justify-center p-4">
-            <button onclick="closeModal()" class="absolute top-5 right-5 text-white text-2xl p-2 hover:text-gold transition-colors">
-                <i class="fas fa-times"></i>
-            </button>
-            <img id="modalImg" src="" alt="Ampliada" class="max-w-full max-h-[80vh] rounded-lg shadow-2xl object-contain">
-        </div>
-
-        <!-- SEPARADOR -->
-        <div class="flex items-center justify-center my-2">
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-            <i class="fas fa-paper-plane text-gold text-[10px] mx-3 opacity-70"></i>
-            <div class="h-[1px] w-12 bg-gold/25"></div>
-        </div>
-
-        <!-- 7. FORMULARIO RSVP (CONFIRMACIÓN WHATSAPP) -->
-        <section id="rsvpSection" class="px-6 py-10">
-            <div class="text-center mb-6">
-                <span class="text-[10px] uppercase tracking-[0.3em] text-gold-dark font-medium block mb-1">Confirmación</span>
-                <h2 class="font-serif text-3xl text-charcoal">RSVP</h2>
-                <p id="rsvpSubtitle" class="text-xs text-softgray mt-1">Confirma tu asistencia con nosotros</p>
-            </div>
-
-            <form id="rsvpForm" onsubmit="handleRSVP(event)" class="bg-white p-6 rounded-2xl border border-gold/20 shadow-sm space-y-4">
                 
-                <!-- MODO PERSONALIZADO (Se activa si el enlace trae los nombres) -->
-                <div id="personalizedRsvpContainer" class="hidden space-y-3">
-                    <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1">
-                        Selecciona quiénes asistirán *
-                    </label>
-                    <p class="text-[11px] text-softgray mb-2">Marca la casilla junto a cada persona que nos acompañará:</p>
-                    <div id="guestsCheckboxList" class="space-y-2">
-                        <!-- Checkboxes generados dinámicamente por JS -->
+                <!-- Paleta sugerida -->
+                <div class="pt-4 border-t border-sand">
+                    <p class="text-[11px] uppercase tracking-widest text-taupe mb-3">Tonos sugeridos</p>
+                    <div class="flex items-center justify-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-[#2C2C2C] border border-black/10 shadow-inner" title="Negro"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#5C6B58] border border-black/10 shadow-inner" title="Verde Salvia"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#8C7A6B] border border-black/10 shadow-inner" title="Tierra / Topo"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#2E4057] border border-black/10 shadow-inner" title="Azul Marino"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#A68960] border border-black/10 shadow-inner" title="Dorado Suave"></span>
                     </div>
                 </div>
+            </div>
 
-                <!-- MODO GENÉRICO (Se muestra si entran al enlace general sin nombres) -->
-                <div id="genericRsvpContainer" class="space-y-4">
-                    <!-- Nombre -->
-                    <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1">
-                            Nombre Completo *
-                        </label>
-                        <input type="text" id="guestName" placeholder="Ej. Maria Rodríguez"
-                               class="w-full bg-cream border border-gold/20 rounded-xl px-4 py-3 text-xs text-charcoal focus:outline-none focus:border-gold transition-colors">
+            <!-- Mesa de Regalos / Lluvia de Sobres -->
+            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-sand shadow-sm text-center flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-5 text-goldDark text-xl">
+                        <i class="fas fa-envelope-open-text"></i>
                     </div>
+                    <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Detalle de Amor</span>
+                    <h3 class="font-serif text-3xl text-charcoal mt-1 mb-3">Lluvia de Sobres</h3>
+                    <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-6">
+                        Su presencia en nuestra boda es el mejor regalo que podemos recibir. Si desean tener un detalle adicional con nosotros para iniciar nuestro hogar, contaremos con un baúl para sobres el día del evento.
+                    </p>
+                </div>
+                
+                <div class="bg-ivory rounded-2xl p-4 border border-sand text-xs text-taupe italic">
+                    "Gracias por ser parte de nuestra historia y acompañarnos en este nuevo capítulo."
+                </div>
+            </div>
 
-                    <!-- Asistencia -->
-                    <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1">
-                            ¿Nos acompañarás? *
-                        </label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="flex items-center justify-center p-3 border border-gold/20 rounded-xl cursor-pointer hover:bg-sand/30 transition-colors">
-                                <input type="radio" name="attendance" value="¡Sí, con gusto asistiré!" checked class="text-gold focus:ring-gold">
-                                <span class="ml-2 text-xs font-medium text-charcoal">¡Sí, asistiré!</span>
-                            </label>
-                            <label class="flex items-center justify-center p-3 border border-gold/20 rounded-xl cursor-pointer hover:bg-sand/30 transition-colors">
-                                <input type="radio" name="attendance" value="Lo siento, no podré asistir" class="text-gold focus:ring-gold">
-                                <span class="ml-2 text-xs font-medium text-charcoal">No podré asistir</span>
-                            </label>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCIÓN 6: CONFIRMACIÓN DE ASISTENCIA (RSVP)-->
+    <!-- ========================================== -->
+    <section id="rsvp" class="py-16 sm:py-24 px-4 bg-ivory">
+        <div class="max-w-2xl mx-auto fade-in-up">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-md border border-gold/30">
+                <div class="text-center mb-8">
+                    <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">RSVP</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Confirmar Asistencia</h2>
+                    <p class="text-xs sm:text-sm text-taupe mt-3">
+                        Por favor confírmanos tu asistencia antes del <strong>14 de Febrero de 2027</strong> para reservar tu lugar.
+                    </p>
+                </div>
+
+                <!-- MODO A: Confirmación Individualizada (Cuando el link trae ?invitados=...) -->
+                <div id="rsvp-personalized-mode" class="hidden space-y-6">
+                    <div class="bg-ivory rounded-2xl p-5 border border-sand">
+                        <p class="text-xs uppercase tracking-wider text-taupe mb-3 font-medium">
+                            Selecciona quiénes de su grupo asistirán:
+                        </p>
+                        <div id="individual-guests-list" class="space-y-3">
+                            <!-- Checkboxes generados por JavaScript -->
                         </div>
                     </div>
 
-                    <!-- Acompañantes -->
                     <div>
-                        <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1">
-                            Acompañantes
+                        <label for="guest-note-personalized" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                            Mensaje o nota para los novios (Opcional)
                         </label>
-                        <select id="plusOnes" class="w-full bg-cream border border-gold/20 rounded-xl px-4 py-3 text-xs text-charcoal focus:outline-none focus:border-gold transition-colors">
-                            <option value="Solo yo (0 acompañantes)">Solo yo</option>
-                            <option value="+1 Acompañante">+1 Acompañante</option>
-                            <option value="+2 Acompañantes">+2 Acompañantes</option>
-                            <option value="+3 Acompañantes">+3 Acompañantes</option>
-                        </select>
+                        <textarea id="guest-note-personalized" rows="2" placeholder="Ej. ¡Qué emoción acompañarles! / Alergia alimentaria..."
+                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold"></textarea>
                     </div>
+
+                    <button onclick="sendPersonalizedWhatsApp()"
+                        class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-medium text-xs sm:text-sm uppercase tracking-widest py-4 px-6 rounded-full shadow-md flex items-center justify-center gap-2 transition-all">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Confirmar por WhatsApp</span>
+                    </button>
                 </div>
 
-                <!-- Canción -->
+                <!-- MODO B: Confirmación General (Cuando se abre el link base sin parámetros) -->
+                <div id="rsvp-general-mode" class="space-y-5">
+                    <div>
+                        <label for="general-name" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                            Nombre y Apellido *
+                        </label>
+                        <input type="text" id="general-name" placeholder="Escribe tu nombre completo"
+                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label for="general-attendance" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                                ¿Asistirás?
+                            </label>
+                            <select id="general-attendance"
+                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                                <option value="Sí, asistiré con mucho gusto">Sí, asistiré</option>
+                                <option value="Lamentablemente no podré asistir">No podré asistir</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="general-guests" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                                Personas
+                            </label>
+                            <select id="general-guests"
+                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                                <option value="1 persona">1 persona</option>
+                                <option value="2 personas">2 personas</option>
+                                <option value="3 personas">3 personas</option>
+                                <option value="4 personas">4 personas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="general-note" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                            Mensaje para los novios (Opcional)
+                        </label>
+                        <textarea id="general-note" rows="2" placeholder="¡Felicidades Isaac y Daniela!"
+                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold"></textarea>
+                    </div>
+
+                    <button onclick="sendGeneralWhatsApp()"
+                        class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-medium text-xs sm:text-sm uppercase tracking-widest py-4 px-6 rounded-full shadow-md flex items-center justify-center gap-2 transition-all">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Confirmar por WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Notificación interna en lugar de alert() -->
+                <div id="rsvp-feedback" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs text-center"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECCIÓN OCULTA PARA NOVIOS (?crear=1)      -->
+    <!-- ========================================== -->
+    <section id="admin-link-generator" class="hidden py-16 px-4 bg-charcoal text-white border-t-4 border-gold">
+        <div class="max-w-4xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 border-b border-white/15 pb-6">
                 <div>
-                    <label class="block text-[11px] uppercase tracking-wider text-charcoal font-medium mb-1">
-                        ¿Qué canción no puede faltar?
-                    </label>
-                    <input type="text" id="song" placeholder="Nombre de la canción y artista"
-                           class="w-full bg-cream border border-gold/20 rounded-xl px-4 py-3 text-xs text-charcoal focus:outline-none focus:border-gold transition-colors">
+                    <span class="text-xs uppercase tracking-widest text-gold font-semibold">Panel Privado de Novios</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl mt-1">Generador de Invitaciones Personalizadas</h2>
+                    <p class="text-xs text-sand/75 mt-1">
+                        Aquí tienes tu lista completa precargada y también puedes crear nuevos enlaces al instante.
+                    </p>
                 </div>
-
-                <!-- Botón WhatsApp -->
-                <button type="submit" 
-                        class="w-full bg-olive-dark hover:bg-olive text-white font-medium py-3.5 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 text-xs uppercase tracking-widest mt-4">
-                    <i class="fab fa-whatsapp text-base"></i>
-                    Confirmar por WhatsApp
-                </button>
-            </form>
-        </section>
-
-        <!-- GENERADOR DE ENLACES PARA LOS NOVIOS (Solo visible si agregan ?crear=1 al enlace) -->
-        <section id="adminLinkGenerator" class="hidden px-6 py-8 bg-charcoal text-cream border-t-4 border-gold">
-            <div class="text-center mb-5">
-                <span class="text-[10px] uppercase tracking-[0.25em] text-gold font-semibold block mb-1">Herramienta de Novios</span>
-                <h3 class="font-serif text-2xl text-white">Crear Enlace Personalizado</h3>
-                <p class="text-xs text-gray-300 mt-1">Escribe los nombres separados por comas o usa tu lista precargada abajo.</p>
+                <span class="inline-flex items-center gap-2 bg-gold/20 border border-gold/40 text-gold text-xs px-4 py-2 rounded-full">
+                    <i class="fas fa-users"></i>
+                    <span id="total-groups-badge">55 Grupos</span>
+                </span>
             </div>
-            <div class="space-y-3 mb-8">
-                <input type="text" id="adminNamesInput" placeholder="Ej: Carlos Pérez, Ana Gómez, Sofía Pérez" 
-                       class="w-full bg-white/10 border border-gold/40 rounded-xl px-4 py-3 text-xs text-white placeholder-gray-400 focus:outline-none focus:border-gold">
-                <button type="button" onclick="generateCustomInviteLink()" 
-                        class="w-full bg-gold hover:bg-gold-dark text-charcoal font-semibold py-3 px-4 rounded-xl text-xs uppercase tracking-wider transition-colors">
-                    Generar y Copiar Enlace
-                </button>
-                <div id="generatedLinkBox" class="hidden p-3 bg-black/40 rounded-xl border border-white/10 break-all text-[11px] text-gold-light">
+
+            <!-- Creador Manual Rápido -->
+            <div class="bg-white/5 border border-white/15 rounded-2xl p-6 mb-10">
+                <h3 class="text-sm uppercase tracking-wider text-gold mb-3 font-medium">Crear un enlace nuevo rápido</h3>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <input type="text" id="custom-names-input" placeholder="Ej: Carlos, Ana, Sofía"
+                        class="flex-1 rounded-xl bg-white/10 border border-white/20 px-4 py-3 text-sm text-white placeholder-white/40 focus:outline-none focus:border-gold">
+                    <button onclick="generateCustomSingleLink()"
+                        class="bg-gold hover:bg-goldDark text-charcoal font-semibold text-xs uppercase tracking-widest px-6 py-3 rounded-xl transition">
+                        Generar y Copiar
+                    </button>
+                </div>
+                <div id="custom-single-result" class="hidden mt-3 text-xs text-emerald-300 flex items-center gap-2">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="custom-single-url" class="truncate"></span>
                 </div>
             </div>
 
-            <!-- Lista Precargada de Invitados -->
-            <div class="border-t border-white/15 pt-6">
-                <div class="flex items-center justify-between mb-3">
-                    <h4 class="font-serif text-lg text-gold">Lista de Invitados (<span id="totalGroupsCount">0</span>)</h4>
-                    <span class="text-[10px] text-gray-400">Clic para copiar</span>
+            <!-- Lista Precargada de los 55 Invitados -->
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-sm uppercase tracking-wider text-sand font-medium">Lista Precargada de Invitados</h3>
+                    <input type="text" id="search-guest-admin" onkeyup="filterAdminGuests()" placeholder="Buscar invitado..."
+                        class="rounded-lg bg-white/10 border border-white/20 px-3 py-1.5 text-xs text-white placeholder-white/50 focus:outline-none focus:border-gold">
                 </div>
-                <div id="preloadedGuestsList" class="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
-                    <!-- Generado automáticamente por JS -->
+                
+                <div id="preloaded-guests-container" class="grid sm:grid-cols-2 gap-3 max-h-[600px] overflow-y-auto pr-1">
+                    <!-- Tarjetas generadas dinámicamente -->
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- FOOTER -->
-        <footer class="text-center py-10 px-6 bg-sand/60 border-t border-gold/20">
-            <h3 class="font-serif text-2xl text-gold-dark mb-1">Daniela & Isaac</h3>
-            <p class="text-xs text-softgray italic mb-4">¡Esperamos celebrar este día tan especial con ustedes!</p>
-        </footer>
+    <!-- ========================================== -->
+    <!-- PIE DE PÁGINA / FOOTER                     -->
+    <!-- ========================================== -->
+    <footer class="bg-charcoal text-sand/80 py-12 px-4 text-center">
+        <h2 class="font-serif text-3xl text-white mb-2">Isaac <span class="text-gold italic">&amp;</span> Daniela</h2>
+        <p class="text-xs uppercase tracking-[0.25em] text-gold mb-6">14 • 03 • 2027</p>
+        <p class="text-xs text-sand/60 max-w-md mx-auto">
+            Con todo nuestro amor, esperamos celebrar juntos el inicio de nuestra vida como esposos.
+        </p>
+    </footer>
 
-    </main>
-
-    <!-- TOAST DE NOTIFICACIÓN -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-charcoal text-white px-5 py-2.5 rounded-full text-xs shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2">
+    <!-- Toast de Notificación Global -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-charcoal text-white border border-gold px-5 py-3 rounded-full shadow-2xl text-xs tracking-wide hidden items-center gap-2">
         <i class="fas fa-check-circle text-gold"></i>
-        <span id="toastText">Texto copiado</span>
+        <span id="toast-message">Enlace copiado al portapapeles</span>
     </div>
 
-    <!-- SCRIPT LOGIC -->
-    <script src="https://www.youtube.com/iframe_api"></script>
+    <!-- ========================================== -->
+    <!-- SCRIPTS DE LÓGICA, YOUTUBE API & RSVP      -->
+    <!-- ========================================== -->
     <script>
-        // 1. REPRODUCTOR DE MÚSICA (YouTube IFrame API - Teddy Swims: You're Still The One)
-        const musicBtn = document.getElementById('musicToggle');
-        const musicText = document.getElementById('musicText');
-        const musicIcon = document.getElementById('musicIcon');
-        let ytPlayer = null;
-        let isPlayerReady = false;
-        let isPlaying = false;
-        let pendingPlay = false;
+        // Número de WhatsApp destino (Costa Rica)
+        const WHATSAPP_NUMBER = "50661417852";
 
-        // Inicialización automática de la API de YouTube
+        // Lista precargada de invitados proporcionada por los novios
+        const PRELOADED_GUEST_GROUPS = [
+            ["Papi", "Mami", "Fau", "Moi"],
+            ["Ross"],
+            ["Andrey"],
+            ["Abuela"],
+            ["Marlon"],
+            ["Tata", "Tita"],
+            ["Nanda", "Jhonito"],
+            ["Erick", "Katy", "Charlie"],
+            ["Leo", "Isa", "Leo"],
+            ["Balles", "Su"],
+            ["Mario", "Ana"],
+            ["Angelo"],
+            ["Maylin"],
+            ["Musculoso", "Jake"],
+            ["Fulvio", "Zaida"],
+            ["Maribel", "Santiago"],
+            ["Nela", "Randall"],
+            ["Pucho", "Adri"],
+            ["Firu", "Yendry"],
+            ["Perro", "Karla"],
+            ["Tony"],
+            ["Josué"],
+            ["Olman"],
+            ["Mela"],
+            ["Luis"],
+            ["Naty", "Andy"],
+            ["Fernando", "Gabriela"],
+            ["Tatiana B.", "Peque"],
+            ["D. Daniel", "Daniela"],
+            ["Mauricio"],
+            ["D. Rosita"],
+            ["D Fernando", "Esposa", "D Fernando"],
+            ["Doña Tu"],
+            ["D. Carlos"],
+            ["Tío Ever", "Madrina", "Dereck"],
+            ["Cheta", "Padrino"],
+            ["T Eduardo", "T Heidy"],
+            ["Tatiana"],
+            ["María José"],
+            ["José"],
+            ["Shirley"],
+            ["Pablo"],
+            ["Desireth"],
+            ["Mile"],
+            ["Andrey", "Mile"],
+            ["Ariana"],
+            ["Valeria"],
+            ["Kevin Q"],
+            ["Andrey"],
+            ["Eduardo"],
+            ["Marisol", "Fiorella"],
+            ["Anthony", "Tonito", "Valentina"],
+            ["Kenneth", "Carmelita", "Alejandro", "Santiago"],
+            ["Susan", "Luis", "Kiara", "Joshua"],
+            ["Katherine", "Silvia", "Thiago", "Hilly"]
+        ];
+
+        // ------------------------------------------
+        // 1. REPRODUCTOR DE YOUTUBE INVISIBLE
+        // ------------------------------------------
+        let ytPlayer = null;
+        let isPlaying = false;
+        let ytReady = false;
+
+        // Cargar script asíncrono de YouTube IFrame API
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
         function onYouTubeIframeAPIReady() {
-            ytPlayer = new YT.Player('youtubeAudioPlayer', {
-                height: '1',
-                width: '1',
-                videoId: '_QWZQh0YYWA',
+            ytPlayer = new YT.Player('yt-audio-player', {
+                height: '0',
+                width: '0',
+                videoId: 'tu27kSOEGE4', // Canción seleccionada por los novios
                 playerVars: {
-                    autoplay: 0,
-                    controls: 0,
-                    disablekb: 1,
-                    fs: 0,
-                    loop: 1,
-                    playlist: '_QWZQh0YYWA', // Necesario para que el loop funcione en YouTube
-                    modestbranding: 1,
-                    playsinline: 1
+                    'autoplay': 0,
+                    'controls': 0,
+                    'loop': 1,
+                    'playlist': 'tu27kSOEGE4' // Requerido por YouTube para bucle continuo
                 },
                 events: {
-                    onReady: function(event) {
-                        isPlayerReady = true;
-                        event.target.setVolume(80);
-                        if (pendingPlay) {
-                            event.target.playVideo();
-                            pendingPlay = false;
-                        }
+                    'onReady': function() {
+                        ytReady = true;
                     },
-                    onStateChange: function(event) {
-                        if (event.data === YT.PlayerState.PLAYING) {
-                            isPlaying = true;
-                            musicText.innerText = "Pausar";
-                            musicIcon.classList.add('animate-spin');
-                        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
-                            isPlaying = false;
-                            musicText.innerText = "Música";
-                            musicIcon.classList.remove('animate-spin');
+                    'onStateChange': function(event) {
+                        if (event.data === YT.PlayerState.ENDED) {
+                            ytPlayer.playVideo();
                         }
                     }
                 }
             });
         }
 
-        musicBtn.addEventListener('click', () => {
-            if (!isPlayerReady || !ytPlayer) {
-                pendingPlay = true;
-                musicText.innerText = "Cargando...";
+        function toggleMusic() {
+            const btn = document.getElementById('music-toggle');
+            const icon = document.getElementById('music-icon');
+            const text = document.getElementById('music-text');
+
+            if (!ytReady || !ytPlayer) {
+                showToast("Cargando reproductor de música, intenta de nuevo...");
                 return;
             }
 
-            if (isPlaying) {
-                ytPlayer.pauseVideo();
-            } else {
+            if (!isPlaying) {
                 ytPlayer.playVideo();
-            }
-        });
-
-        // 2. CONTADOR REGRESIVO (Domingo 14 de Marzo de 2027, 2:30 PM Hora Costa Rica)
-        const targetDate = new Date("2027-03-14T14:30:00-06:00").getTime();
-
-        function updateTimer() {
-            const now = new Date().getTime();
-            const diff = targetDate - now;
-
-            if (diff > 0) {
-                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
-
-                document.getElementById('days').innerText = days < 10 ? '0' + days : days;
-                document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
-                document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
-                document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+                isPlaying = true;
+                btn.classList.add('music-playing', 'bg-gold', 'text-white');
+                btn.classList.remove('bg-white/90', 'text-charcoal');
+                icon.classList.remove('text-gold', 'fa-music');
+                icon.classList.add('text-white', 'fa-pause');
+                text.textContent = "Pausar";
             } else {
-                document.getElementById('countdown').innerHTML = "<p class='col-span-4 font-serif text-lg text-gold'>¡Hoy es nuestro gran día!</p>";
+                ytPlayer.pauseVideo();
+                isPlaying = false;
+                btn.classList.remove('music-playing', 'bg-gold', 'text-white');
+                btn.classList.add('bg-white/90', 'text-charcoal');
+                icon.classList.remove('text-white', 'fa-pause');
+                icon.classList.add('text-gold', 'fa-music');
+                text.textContent = "Música";
             }
         }
-        setInterval(updateTimer, 1000);
-        updateTimer();
 
-        // 3. COPIAR AL PORTAPAPELES
-        function fallbackCopy(text) {
-            const input = document.createElement("input");
-            input.value = text;
-            document.body.appendChild(input);
-            input.select();
-            try {
-                document.execCommand('copy');
-                showToast("Enlace copiado al portapapeles");
-            } catch (e) {
-                showToast("Error al copiar");
+        // ------------------------------------------
+        // 2. CUENTA REGRESIVA (14 Marzo 2027, 2:30 PM)
+        // ------------------------------------------
+        const weddingDate = new Date("2027-03-14T14:30:00-06:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
             }
-            document.body.removeChild(input);
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ------------------------------------------
+        // 3. PARÁMETROS URL: INVITADOS PERSONALIZADOS & ADMIN
+        // ------------------------------------------
+        let currentGuestsArray = [];
+
+        function formatNamesGrammar(names) {
+            if (names.length === 1) return names[0];
+            if (names.length === 2) return `${names[0]} y ${names[1]}`;
+            const allButLast = names.slice(0, -1).join(', ');
+            const last = names[names.length - 1];
+            return `${allButLast} y ${last}`;
         }
 
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toastText').innerText = msg;
-            toast.classList.remove('opacity-0', 'pointer-events-none');
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'pointer-events-none');
-            }, 3000);
-        }
-
-        // 4. GALERÍA LIGHTBOX
-        function openModal(src) {
-            document.getElementById('modalImg').src = src;
-            document.getElementById('imageModal').classList.remove('hidden');
-        }
-
-        function closeModal() {
-            document.getElementById('imageModal').classList.add('hidden');
-        }
-
-        // 5. GESTIÓN DE INVITADOS PERSONALIZADOS POR URL
-        let invitedGuestsList = [];
-
-        function initPersonalizedInvitation() {
+        function initPersonalization() {
             const urlParams = new URLSearchParams(window.location.search);
-            const rawGuests = urlParams.get('invitados'); // Ej: ?invitados=Carlos,Ana,Sofia
-            const isAdmin = urlParams.get('crear'); // Ej: ?crear=1
+            const invitadosParam = urlParams.get('invitados');
+            const crearParam = urlParams.get('crear');
 
-            // Mostrar herramienta de creación si entran con ?crear=1
-            if (isAdmin === '1') {
-                document.getElementById('adminLinkGenerator').classList.remove('hidden');
-                renderPreloadedGuestList();
+            // Activar panel de novios si viene ?crear=1
+            if (crearParam === '1') {
+                const adminSection = document.getElementById('admin-link-generator');
+                adminSection.classList.remove('hidden');
+                renderPreloadedAdminList();
             }
 
-            if (rawGuests && rawGuests.trim() !== '') {
-                // Separar por comas y limpiar espacios
-                invitedGuestsList = rawGuests.split(',').map(name => name.trim()).filter(name => name.length > 0);
+            // Personalizar portada y RSVP si viene ?invitados=Nombre1,Nombre2
+            if (invitadosParam && invitadosParam.trim() !== '') {
+                currentGuestsArray = invitadosParam
+                    .split(',')
+                    .map(name => name.trim())
+                    .filter(name => name.length > 0);
 
-                if (invitedGuestsList.length > 0) {
-                    // 1. Mostrar tarjeta de pase en portada
-                    const passCard = document.getElementById('personalizedPass');
-                    const namesDisplay = document.getElementById('guestNamesDisplay');
-                    const seatsDisplay = document.getElementById('seatsCountDisplay');
+                if (currentGuestsArray.length > 0) {
+                    // Mostrar banner en portada
+                    const banner = document.getElementById('personalized-banner');
+                    const namesDisplay = document.getElementById('guest-names-display');
+                    const countDisplay = document.getElementById('guest-count-display');
 
-                    passCard.classList.remove('hidden');
-                    
-                    // Formatear lista de nombres con "y" antes del último (Ej: "Carlos, Ana y Sofía")
-                    if (invitedGuestsList.length === 1) {
-                        namesDisplay.innerText = invitedGuestsList[0];
-                        seatsDisplay.innerText = "Válido por 1 pase personal";
-                    } else {
-                        const lastGuest = invitedGuestsList[invitedGuestsList.length - 1];
-                        const otherGuests = invitedGuestsList.slice(0, -1).join(', ');
-                        namesDisplay.innerText = `${otherGuests} y ${lastGuest}`;
-                        seatsDisplay.innerText = `Válido por ${invitedGuestsList.length} pases reservados`;
-                    }
+                    namesDisplay.textContent = formatNamesGrammar(currentGuestsArray);
+                    const total = currentGuestsArray.length;
+                    countDisplay.textContent = total === 1 
+                        ? "Válido por 1 pase reservado" 
+                        : `Válido por ${total} pases reservados`;
 
-                    // 2. Cambiar formulario RSVP a modo checkboxes individuales
-                    document.getElementById('genericRsvpContainer').classList.add('hidden');
-                    document.getElementById('personalizedRsvpContainer').classList.remove('hidden');
-                    document.getElementById('rsvpSubtitle').innerText = "Confirma quiénes de ustedes nos acompañarán";
+                    banner.classList.remove('hidden');
 
-                    const checkboxList = document.getElementById('guestsCheckboxList');
-                    checkboxList.innerHTML = '';
+                    // Cambiar formulario RSVP al modo individual
+                    document.getElementById('rsvp-general-mode').classList.add('hidden');
+                    document.getElementById('rsvp-personalized-mode').classList.remove('hidden');
 
-                    invitedGuestsList.forEach((guest) => {
-                        const itemHTML = `
-                            <label class="flex items-center justify-between p-3.5 bg-cream border border-gold/25 rounded-xl cursor-pointer hover:border-gold transition-colors">
-                                <div class="flex items-center gap-3">
-                                    <input type="checkbox" name="guestConfirm" value="${guest}" checked 
-                                           class="w-4 h-4 accent-olive-dark rounded cursor-pointer">
-                                    <span class="text-xs font-medium text-charcoal">${guest}</span>
-                                </div>
-                                <span class="text-[10px] uppercase tracking-wider text-olive-dark font-semibold status-badge">Asiste</span>
-                            </label>
+                    const listContainer = document.getElementById('individual-guests-list');
+                    listContainer.innerHTML = '';
+
+                    currentGuestsArray.forEach((guest, idx) => {
+                        const item = document.createElement('label');
+                        item.className = "flex items-center justify-between p-3 bg-white rounded-xl border border-sand cursor-pointer hover:border-gold transition";
+                        item.innerHTML = `
+                            <span class="text-sm font-medium text-charcoal">${guest}</span>
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" checked value="${guest}" class="guest-checkbox w-5 h-5 accent-[#7A8B76] rounded cursor-pointer">
+                                <span class="text-xs text-sage font-medium">Asiste</span>
+                            </div>
                         `;
-                        checkboxList.insertAdjacentHTML('beforeend', itemHTML);
-                    });
-
-                    // Actualizar etiqueta visual "Asiste / No asiste" al marcar o desmarcar
-                    checkboxList.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-                        cb.addEventListener('change', function() {
-                            const badge = this.closest('label').querySelector('.status-badge');
-                            if (this.checked) {
-                                badge.innerText = 'Asiste';
-                                badge.classList.remove('text-softgray');
-                                badge.classList.add('text-olive-dark');
-                            } else {
-                                badge.innerText = 'No asiste';
-                                badge.classList.remove('text-olive-dark');
-                                badge.classList.add('text-softgray');
-                            }
-                        });
+                        listContainer.appendChild(item);
                     });
                 }
-            } else {
-                // En modo genérico, hacer obligatorio el campo de nombre
-                document.getElementById('guestName').setAttribute('required', 'true');
             }
         }
 
-        // Generador de enlaces para los novios
-        function generateCustomInviteLink() {
-            const input = document.getElementById('adminNamesInput').value.trim();
-            if (!input) {
-                showToast("Escribe al menos un nombre");
+        // ------------------------------------------
+        // 4. ENVÍO DE CONFIRMACIÓN POR WHATSAPP
+        // ------------------------------------------
+        function sendPersonalizedWhatsApp() {
+            const checkboxes = document.querySelectorAll('.guest-checkbox');
+            const attending = [];
+            const notAttending = [];
+
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    attending.push(cb.value);
+                } else {
+                    notAttending.push(cb.value);
+                }
+            });
+
+            const note = document.getElementById('guest-note-personalized').value.trim();
+            const groupTitle = formatNamesGrammar(currentGuestsArray);
+
+            let message = `¡Hola Isaac y Daniela! 💍✨ Confirmamos nuestra respuesta para su boda el 14 de Marzo 2027:\n\n`;
+            message += `*Invitación:* ${groupTitle}\n`;
+
+            if (attending.length > 0) {
+                message += `✅ *Asisten (${attending.length}):* ${attending.join(', ')}\n`;
+            }
+            if (notAttending.length > 0) {
+                message += `❌ *No podrán asistir:* ${notAttending.join(', ')}\n`;
+            }
+            if (note) {
+                message += `\n💌 *Nota:* ${note}`;
+            }
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function sendGeneralWhatsApp() {
+            const name = document.getElementById('general-name').value.trim();
+            const attendance = document.getElementById('general-attendance').value;
+            const guests = document.getElementById('general-guests').value;
+            const note = document.getElementById('general-note').value.trim();
+            const feedback = document.getElementById('rsvp-feedback');
+
+            if (!name) {
+                feedback.textContent = "Por favor escribe tu nombre antes de confirmar.";
+                feedback.classList.remove('hidden');
                 return;
             }
-            const baseUrl = window.location.origin + window.location.pathname;
-            const encodedNames = encodeURIComponent(input);
-            const finalUrl = `${baseUrl}?invitados=${encodedNames}`;
+            feedback.classList.add('hidden');
 
-            const box = document.getElementById('generatedLinkBox');
-            box.innerText = finalUrl;
-            box.classList.remove('hidden');
-
-            // Copiar al portapapeles
-            copyTextToClipboard(finalUrl, "¡Enlace personalizado copiado!");
-        }
-
-        function copyTextToClipboard(text, successMsg) {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => {
-                    showToast(successMsg);
-                }).catch(() => fallbackCopy(text));
-            } else {
-                fallbackCopy(text);
+            let message = `¡Hola Isaac y Daniela! 💍✨ Confirmo mi respuesta para su boda:\n\n`;
+            message += `*Nombre:* ${name}\n`;
+            message += `*Respuesta:* ${attendance}\n`;
+            if (attendance.includes("Sí")) {
+                message += `*Cantidad:* ${guests}\n`;
             }
+            if (note) {
+                message += `💌 *Mensaje:* ${note}`;
+            }
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
         }
 
-        // Lista precargada de grupos de invitados
-        const preloadedGroups = [
-            "Papi, Mami, Fau, Moi",
-            "Ross",
-            "Andrey",
-            "Abuela",
-            "Marlon",
-            "Tata, Tita",
-            "Nanda, Jhonito",
-            "Erick, Katy, Charlie",
-            "Leo, Isa, Leo",
-            "Balles, Su",
-            "Mario, Ana",
-            "Angelo",
-            "Maylin",
-            "Musculoso, Jake",
-            "Fulvio, Zaida",
-            "Maribel, Santiago",
-            "Nela, Randall",
-            "Pucho, Adri",
-            "Firu, Yendry",
-            "Perro, Karla",
-            "Tony",
-            "Josué",
-            "Olman",
-            "Mela",
-            "Luis",
-            "Naty, Andy",
-            "Fernando, Gabriela",
-            "Tatiana B., Peque",
-            "D. Daniel, Daniela",
-            "Mauricio",
-            "D. Rosita",
-            "D Fernando, Esposa, D Fernando",
-            "Doña Tu",
-            "D. Carlos",
-            "Tío Ever, Madrina, Dereck",
-            "Cheta, Padrino",
-            "T Eduardo, T Heidy",
-            "Tatiana",
-            "María José",
-            "José",
-            "Shirley",
-            "Pablo",
-            "Desireth",
-            "Mile",
-            "Andrey, Mile",
-            "Ariana",
-            "Valeria",
-            "Kevin Q",
-            "Andrey",
-            "Eduardo",
-            "Marisol, Fiorella",
-            "Anthony, Tonito, Valentina",
-            "Kenneth, Carmelita, Alejandro, Santiago",
-            "Susan, Luis, Kiara, Joshua",
-            "Katherine, Silvia, Thiago, Hilly"
-        ];
+        // ------------------------------------------
+        // 5. HERRAMIENTAS DEL PANEL DE NOVIOS (?crear=1)
+        // ------------------------------------------
+        function getBaseUrl() {
+            return window.location.origin + window.location.pathname;
+        }
 
-        function renderPreloadedGuestList() {
-            const container = document.getElementById('preloadedGuestsList');
-            const countSpan = document.getElementById('totalGroupsCount');
-            if (!container) return;
+        function buildInviteUrl(namesArray) {
+            const joined = namesArray.join(',');
+            return `${getBaseUrl()}?invitados=${encodeURIComponent(joined)}`;
+        }
 
-            countSpan.innerText = preloadedGroups.length;
+        function copyTextToClipboard(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("¡Enlace copiado listo para pegar en WhatsApp!");
+        }
+
+        function generateCustomSingleLink() {
+            const raw = document.getElementById('custom-names-input').value.trim();
+            if (!raw) {
+                showToast("Escribe al menos un nombre primero.");
+                return;
+            }
+            const names = raw.split(',').map(n => n.trim()).filter(Boolean);
+            const url = buildInviteUrl(names);
+            
+            document.getElementById('custom-single-url').textContent = url;
+            document.getElementById('custom-single-result').classList.remove('hidden');
+            copyTextToClipboard(url);
+        }
+
+        function renderPreloadedAdminList() {
+            const container = document.getElementById('preloaded-guests-container');
+            document.getElementById('total-groups-badge').textContent = `${PRELOADED_GUEST_GROUPS.length} Grupos`;
             container.innerHTML = '';
 
-            const baseUrl = window.location.origin + window.location.pathname;
+            PRELOADED_GUEST_GROUPS.forEach((group, index) => {
+                const label = formatNamesGrammar(group);
+                const url = buildInviteUrl(group);
+                const count = group.length;
 
-            preloadedGroups.forEach((group, index) => {
-                const members = group.split(',').map(m => m.trim()).filter(Boolean);
-                const fullUrl = `${baseUrl}?invitados=${encodeURIComponent(group)}`;
-                
-                const row = document.createElement('div');
-                row.className = "bg-white/5 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2";
-                row.innerHTML = `
-                    <div class="min-w-0 flex-1">
+                const card = document.createElement('div');
+                card.className = "guest-admin-card bg-white/10 border border-white/15 rounded-xl p-4 flex items-center justify-between gap-3";
+                card.setAttribute('data-search', label.toLowerCase());
+
+                card.innerHTML = `
+                    <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                            <span class="text-[10px] text-gold font-bold">#${index + 1}</span>
-                            <p class="text-xs font-medium text-white truncate">${group}</p>
+                            <span class="text-[10px] bg-gold/20 text-gold px-2 py-0.5 rounded-full font-semibold">
+                                #${index + 1} • ${count} ${count === 1 ? 'pase' : 'pases'}
+                            </span>
                         </div>
-                        <span class="text-[10px] text-gray-400">${members.length} ${members.length === 1 ? 'pase' : 'pases'}</span>
+                        <p class="text-sm font-medium text-white truncate mt-1" title="${label}">${label}</p>
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <a href="${fullUrl}" target="_blank" title="Vista previa" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-gray-200 text-xs transition-colors">
-                            <i class="fas fa-eye"></i>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="${url}" target="_blank" title="Ver invitación"
+                           class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-sand transition">
+                            <i class="fas fa-eye text-xs"></i>
                         </a>
-                        <button type="button" onclick="copyTextToClipboard('${fullUrl}', 'Enlace copiado: ${group.replace(/'/g, "\\'")}')" 
-                                class="px-3 py-2 rounded-lg bg-gold hover:bg-gold-dark text-charcoal font-semibold text-[11px] transition-colors flex items-center gap-1">
-                            <i class="fas fa-copy"></i> Copiar
+                        <button onclick="copyTextToClipboard('${url}')"
+                           class="bg-gold hover:bg-goldDark text-charcoal font-semibold text-xs px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fas fa-copy"></i>
+                            <span>Copiar</span>
                         </button>
                     </div>
                 `;
-                container.appendChild(row);
+                container.appendChild(card);
             });
         }
 
-        // Ejecutar al cargar la página
-        initPersonalizedInvitation();
+        function filterAdminGuests() {
+            const query = document.getElementById('search-guest-admin').value.toLowerCase();
+            const cards = document.querySelectorAll('.guest-admin-card');
+            cards.forEach(card => {
+                const text = card.getAttribute('data-search');
+                card.style.display = text.includes(query) ? 'flex' : 'none';
+            });
+        }
 
-        // 6. RSVP VIA WHATSAPP
-        function handleRSVP(e) {
-            e.preventDefault();
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
 
-            const song = document.getElementById('song').value || 'Sin sugerencia';
-            const phone = "50661417852";
-            let message = "";
-
-            if (invitedGuestsList.length > 0) {
-                // Lógica para invitación personalizada (por pareja o familia)
-                const checkboxes = document.querySelectorAll('input[name="guestConfirm"]');
-                let attending = [];
-                let notAttending = [];
-
-                checkboxes.forEach(cb => {
-                    if (cb.checked) {
-                        attending.push(cb.value);
-                    } else {
-                        notAttending.push(cb.value);
+        // Animaciones al hacer scroll
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
                     }
                 });
+            }, { threshold: 0.12 });
 
-                const groupTitle = invitedGuestsList.join(', ');
-                message = `*CONFIRMACIÓN DE ASISTENCIA - BODA DANIELA & ISAAC*%0A%0A` +
-                          `*Pase de:* ${encodeURIComponent(groupTitle)}%0A`;
-
-                if (attending.length > 0) {
-                    message += `*✅ Asistirán (${attending.length}):* ${encodeURIComponent(attending.join(', '))}%0A`;
-                }
-                if (notAttending.length > 0) {
-                    message += `*❌ No podrán asistir:* ${encodeURIComponent(notAttending.join(', '))}%0A`;
-                }
-                message += `*🎵 Canción sugerida:* ${encodeURIComponent(song)}`;
-
-            } else {
-                // Lógica para enlace genérico
-                const name = document.getElementById('guestName').value;
-                const attendance = document.querySelector('input[name="attendance"]:checked').value;
-                const plusOnes = document.getElementById('plusOnes').value;
-
-                message = `*CONFIRMACIÓN DE ASISTENCIA - BODA DANIELA & ISAAC*%0A%0A` +
-                    `*Invitado:* ${encodeURIComponent(name)}%0A` +
-                    `*Respuesta:* ${encodeURIComponent(attendance)}%0A` +
-                    `*Acompañantes:* ${encodeURIComponent(plusOnes)}%0A` +
-                    `*Canción sugerida:* ${encodeURIComponent(song)}`;
-            }
-
-            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+            document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
         }
+
+        // Inicializar todo al cargar la ventana
+        window.addEventListener('DOMContentLoaded', () => {
+            initPersonalization();
+            initScrollAnimations();
+        });
     </script>
 </body>
 </html>
