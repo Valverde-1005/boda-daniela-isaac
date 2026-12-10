@@ -371,82 +371,82 @@
     </section>
 
     <!-- ========================================== -->
+    <!-- SECCIÓN 5.5: CARRETE FOTOS DEL COMPROMISO  -->
+    <!-- ========================================== -->
+    <section id="galeria-compromiso" class="py-16 sm:py-24 px-4 bg-ivory border-t border-sand/70">
+        <div class="max-w-5xl mx-auto fade-in-up">
+            <div class="text-center mb-12">
+                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Nuestros Momentos</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Nuestro Compromiso</h2>
+                <p class="text-xs sm:text-sm text-taupe mt-3 max-w-md mx-auto">
+                    Un pequeño vistazo a este capítulo tan especial que nos trajo hasta aquí. Toca cualquier foto para ampliarla.
+                </p>
+            </div>
+
+            <!-- Contenedor Principal del Carrete -->
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Marco de la fotografía -->
+                <div id="carousel-touch-area" class="relative overflow-hidden rounded-3xl shadow-lg border border-gold/30 bg-sand aspect-[4/5] sm:aspect-[16/10] cursor-pointer group" onclick="openPhotoLightbox()">
+                    <img id="carousel-main-img" 
+                         src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80" 
+                         alt="Sesión de compromiso Isaac y Daniela"
+                         onerror="this.src='https://placehold.co/1200x800/EFECE6/6E6A63?text=Foto+de+Compromiso'"
+                         class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02]">
+                    
+                    <!-- Gradiente inferior con leyenda -->
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-6 sm:p-8 text-white">
+                        <div class="flex items-end justify-between gap-4">
+                            <div>
+                                <span id="carousel-counter" class="text-[11px] uppercase tracking-[0.25em] text-gold font-medium block mb-1">
+                                    01 / 05
+                                </span>
+                                <p id="carousel-caption" class="font-serif italic text-lg sm:text-2xl text-sand">
+                                    El comienzo de nuestro "para siempre"
+                                </p>
+                            </div>
+                            <span class="w-9 h-9 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white text-xs shrink-0" title="Ampliar foto">
+                                <i class="fas fa-expand-alt"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botón Anterior -->
+                <button onclick="prevPhoto(event)" aria-label="Foto anterior"
+                    class="absolute left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/90 hover:bg-gold text-charcoal hover:text-white border border-gold/30 shadow-md flex items-center justify-center transition-all">
+                    <i class="fas fa-chevron-left text-sm"></i>
+                </button>
+
+                <!-- Botón Siguiente -->
+                <button onclick="nextPhoto(event)" aria-label="Foto siguiente"
+                    class="absolute right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/90 hover:bg-gold text-charcoal hover:text-white border border-gold/30 shadow-md flex items-center justify-center transition-all">
+                    <i class="fas fa-chevron-right text-sm"></i>
+                </button>
+
+                <!-- Miniaturas / Indicadores inferiores -->
+                <div id="carousel-thumbnails" class="flex items-center justify-center gap-2.5 sm:gap-3 mt-6 overflow-x-auto py-2 px-2">
+                    <!-- Generadas dinámicamente por JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Lightbox para ver foto ampliada -->
+    <div id="photo-lightbox" onclick="closePhotoLightbox()" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4">
+        <button onclick="closePhotoLightbox()" aria-label="Cerrar vista ampliada"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-lg transition">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="max-w-4xl max-h-[88vh] flex flex-col items-center" onclick="event.stopPropagation()">
+            <img id="lightbox-img" src="" alt="Foto ampliada" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/15">
+            <p id="lightbox-caption" class="font-serif italic text-lg sm:text-xl text-sand mt-4 text-center"></p>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
     <!-- SECCIÓN 6: CONFIRMACIÓN DE ASISTENCIA (RSVP)-->
     <!-- ========================================== -->
-    <section id="rsvp" class="py-16 sm:py-24 px-4 bg-ivory">
-        <div class="max-w-2xl mx-auto fade-in-up">
-            <div class="bg-white rounded-3xl p-8 sm:p-12 shadow-md border border-gold/30">
-                <div class="text-center mb-8">
-                    <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">RSVP</span>
-                    <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Confirmar Asistencia</h2>
-                    <p class="text-xs sm:text-sm text-taupe mt-3">
-                        Por favor confírmanos tu asistencia antes del <strong>14 de Febrero de 2027</strong> para reservar tu lugar.
-                    </p>
-                </div>
-
-                <!-- MODO A: Confirmación Individualizada (Cuando el link trae ?invitados=...) -->
-                <div id="rsvp-personalized-mode" class="hidden space-y-6">
-                    <div class="bg-ivory rounded-2xl p-5 border border-sand">
-                        <p class="text-xs uppercase tracking-wider text-taupe mb-3 font-medium">
-                            Selecciona quiénes de su grupo asistirán:
-                        </p>
-                        <div id="individual-guests-list" class="space-y-3">
-                            <!-- Checkboxes generados por JavaScript -->
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="guest-note-personalized" class="block text-xs uppercase tracking-wider text-taupe mb-2">
-                            Mensaje o nota para los novios (Opcional)
-                        </label>
-                        <textarea id="guest-note-personalized" rows="2" placeholder="Ej. ¡Qué emoción acompañarles! / Alergia alimentaria..."
-                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold"></textarea>
-                    </div>
-
-                    <button onclick="sendPersonalizedWhatsApp()"
-                        class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-medium text-xs sm:text-sm uppercase tracking-widest py-4 px-6 rounded-full shadow-md flex items-center justify-center gap-2 transition-all">
-                        <i class="fab fa-whatsapp text-lg"></i>
-                        <span>Confirmar por WhatsApp</span>
-                    </button>
-                </div>
-
-                <!-- MODO B: Confirmación General (Cuando se abre el link base sin parámetros) -->
-                <div id="rsvp-general-mode" class="space-y-5">
-                    <div>
-                        <label for="general-name" class="block text-xs uppercase tracking-wider text-taupe mb-2">
-                            Nombre y Apellido *
-                        </label>
-                        <input type="text" id="general-name" placeholder="Escribe tu nombre completo"
-                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <div>
-                            <label for="general-attendance" class="block text-xs uppercase tracking-wider text-taupe mb-2">
-                                ¿Asistirás?
-                            </label>
-                            <select id="general-attendance"
-                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
-                                <option value="Sí, asistiré con mucho gusto">Sí, asistiré</option>
-                                <option value="Lamentablemente no podré asistir">No podré asistir</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label for="general-guests" class="block text-xs uppercase tracking-wider text-taupe mb-2">
-                                Personas
-                            </label>
-                            <select id="general-guests"
-                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
-                                <option value="1 persona">1 persona</option>
-                                <option value="2 personas">2 personas</option>
-                                <option value="3 personas">3 personas</option>
-                                <option value="4 personas">4 personas</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="general-note" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+    <section id="rsvp" class="py-16 sm:py-24 px-4 bg-sand/40">
                             Mensaje para los novios (Opcional)
                         </label>
                         <textarea id="general-note" rows="2" placeholder="¡Felicidades Isaac y Daniela!"
@@ -540,6 +540,33 @@
     <script>
         // Número de WhatsApp destino (Costa Rica)
         const WHATSAPP_NUMBER = "50661417852";
+
+        // ==========================================
+        // FOTOS DEL CARRETE DE COMPROMISO
+        // (Reemplaza 'url' por el nombre de tus fotos subidas a GitHub, ej: 'foto1.jpg')
+        // ==========================================
+        const ENGAGEMENT_PHOTOS = [
+            {
+                url: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80",
+                caption: "El comienzo de nuestro \"para siempre\""
+            },
+            {
+                url: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1200&q=80",
+                caption: "Cada paso juntos nos trajo hasta este día"
+            },
+            {
+                url: "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=1200&q=80",
+                caption: "Un sí lleno de amor e ilusión"
+            },
+            {
+                url: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1200&q=80",
+                caption: "Contando los días para celebrar con ustedes"
+            },
+            {
+                url: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?auto=format&fit=crop&w=1200&q=80",
+                caption: "Isaac & Daniela • 14 de Marzo 2027"
+            }
+        ];
 
         // Lista precargada de invitados proporcionada por los novios
         const PRELOADED_GUEST_GROUPS = [
@@ -924,6 +951,128 @@
             }, 3000);
         }
 
+        // ------------------------------------------
+        // 6. LÓGICA DEL CARRETE DE FOTOS DEL COMPROMISO
+        // ------------------------------------------
+        let currentPhotoIdx = 0;
+        let carouselAutoTimer = null;
+
+        function initPhotoCarousel() {
+            const thumbsContainer = document.getElementById('carousel-thumbnails');
+            if (!thumbsContainer || ENGAGEMENT_PHOTOS.length === 0) return;
+
+            thumbsContainer.innerHTML = '';
+            ENGAGEMENT_PHOTOS.forEach((photo, idx) => {
+                const thumbBtn = document.createElement('button');
+                thumbBtn.type = 'button';
+                thumbBtn.setAttribute('aria-label', `Ver foto ${idx + 1}`);
+                thumbBtn.onclick = () => {
+                    goToPhoto(idx);
+                    resetCarouselTimer();
+                };
+                thumbBtn.className = `carousel-thumb w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
+                    idx === 0 ? 'border-gold scale-105 shadow-md opacity-100' : 'border-transparent opacity-60 hover:opacity-90'
+                }`;
+                thumbBtn.innerHTML = `<img src="${photo.url}" alt="Miniatura ${idx + 1}" onerror="this.src='https://placehold.co/100x100/EFECE6/6E6A63?text=${idx + 1}'" class="w-full h-full object-cover">`;
+                thumbsContainer.appendChild(thumbBtn);
+            });
+
+            renderCurrentPhoto();
+            startCarouselTimer();
+            setupCarouselTouchSwipe();
+        }
+
+        function renderCurrentPhoto() {
+            const photo = ENGAGEMENT_PHOTOS[currentPhotoIdx];
+            const mainImg = document.getElementById('carousel-main-img');
+            const captionEl = document.getElementById('carousel-caption');
+            const counterEl = document.getElementById('carousel-counter');
+
+            mainImg.style.opacity = '0.4';
+            setTimeout(() => {
+                mainImg.src = photo.url;
+                captionEl.textContent = photo.caption;
+                counterEl.textContent = `${String(currentPhotoIdx + 1).padStart(2, '0')} / ${String(ENGAGEMENT_PHOTOS.length).padStart(2, '0')}`;
+                mainImg.style.opacity = '1';
+            }, 150);
+
+            // Actualizar estado activo de miniaturas
+            const thumbs = document.querySelectorAll('.carousel-thumb');
+            thumbs.forEach((btn, idx) => {
+                if (idx === currentPhotoIdx) {
+                    btn.classList.add('border-gold', 'scale-105', 'shadow-md', 'opacity-100');
+                    btn.classList.remove('border-transparent', 'opacity-60');
+                } else {
+                    btn.classList.remove('border-gold', 'scale-105', 'shadow-md', 'opacity-100');
+                    btn.classList.add('border-transparent', 'opacity-60');
+                }
+            });
+        }
+
+        function goToPhoto(index) {
+            currentPhotoIdx = (index + ENGAGEMENT_PHOTOS.length) % ENGAGEMENT_PHOTOS.length;
+            renderCurrentPhoto();
+        }
+
+        function nextPhoto(e) {
+            if (e) e.stopPropagation();
+            goToPhoto(currentPhotoIdx + 1);
+            resetCarouselTimer();
+        }
+
+        function prevPhoto(e) {
+            if (e) e.stopPropagation();
+            goToPhoto(currentPhotoIdx - 1);
+            resetCarouselTimer();
+        }
+
+        function startCarouselTimer() {
+            carouselAutoTimer = setInterval(() => {
+                goToPhoto(currentPhotoIdx + 1);
+            }, 5500);
+        }
+
+        function resetCarouselTimer() {
+            clearInterval(carouselAutoTimer);
+            startCarouselTimer();
+        }
+
+        function setupCarouselTouchSwipe() {
+            const touchArea = document.getElementById('carousel-touch-area');
+            if (!touchArea) return;
+            let touchStartX = 0;
+
+            touchArea.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            touchArea.addEventListener('touchend', (e) => {
+                const touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 45) {
+                    if (diff > 0) nextPhoto();
+                    else prevPhoto();
+                }
+            }, { passive: true });
+        }
+
+        function openPhotoLightbox() {
+            const photo = ENGAGEMENT_PHOTOS[currentPhotoIdx];
+            const lightbox = document.getElementById('photo-lightbox');
+            document.getElementById('lightbox-img').src = photo.url;
+            document.getElementById('lightbox-caption').textContent = photo.caption;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            clearInterval(carouselAutoTimer);
+        }
+
+        function closePhotoLightbox() {
+            const lightbox = document.getElementById('photo-lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+            startCarouselTimer();
+        }
+
         // Animaciones al hacer scroll
         function initScrollAnimations() {
             const observer = new IntersectionObserver((entries) => {
@@ -940,6 +1089,7 @@
         // Inicializar todo al cargar la ventana
         window.addEventListener('DOMContentLoaded', () => {
             initPersonalization();
+            initPhotoCarousel();
             initScrollAnimations();
         });
     </script>
