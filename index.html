@@ -447,6 +447,79 @@
     <!-- SECCIÓN 6: CONFIRMACIÓN DE ASISTENCIA (RSVP)-->
     <!-- ========================================== -->
     <section id="rsvp" class="py-16 sm:py-24 px-4 bg-sand/40">
+        <div class="max-w-xl mx-auto fade-in-up">
+            <div class="text-center mb-10">
+                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Acompáñanos</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Confirmación de Asistencia</h2>
+                <p class="text-xs sm:text-sm text-taupe mt-3">
+                    Por favor confírmanos tu asistencia antes del <strong>14 de Febrero, 2027</strong> para organizar cada detalle con cariño.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-sand">
+                <!-- MODO A: Formulario Personalizado (Cuando viene ?invitados= en la URL) -->
+                <div id="rsvp-personalized-mode" class="hidden space-y-6">
+                    <div class="bg-ivory border border-gold/30 rounded-2xl p-4 text-center">
+                        <p class="text-xs text-taupe">Marca las personas de tu invitación que asistirán:</p>
+                    </div>
+
+                    <div id="individual-guests-list" class="space-y-3">
+                        <!-- Checkboxes generados dinámicamente -->
+                    </div>
+
+                    <div>
+                        <label for="guest-note-personalized" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                            Mensaje o restricción alimentaria (Opcional)
+                        </label>
+                        <textarea id="guest-note-personalized" rows="2" placeholder="¡Qué emoción acompañarlos! / Alergias..."
+                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold"></textarea>
+                    </div>
+
+                    <button onclick="sendPersonalizedWhatsApp()"
+                        class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-medium text-xs sm:text-sm uppercase tracking-widest py-4 px-6 rounded-full shadow-md flex items-center justify-center gap-2 transition-all">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Enviar Confirmación por WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- MODO B: Formulario General (Cuando entran al enlace base sin parámetros) -->
+                <div id="rsvp-general-mode" class="space-y-5">
+                    <div>
+                        <label for="general-name" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                            Nombre completo *
+                        </label>
+                        <input type="text" id="general-name" placeholder="Escribe tu nombre y apellido"
+                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="general-attendance" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                                ¿Asistirás?
+                            </label>
+                            <select id="general-attendance"
+                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                                <option value="Sí, asistiré con mucho gusto">Sí, asistiré</option>
+                                <option value="Lamentablemente no podré asistir">No podré asistir</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="general-guests" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                                Número de personas
+                            </label>
+                            <select id="general-guests"
+                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                                <option value="1 persona">1 persona</option>
+                                <option value="2 personas">2 personas</option>
+                                <option value="3 personas">3 personas</option>
+                                <option value="4 personas">4 personas</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="general-note" class="block text-xs uppercase tracking-wider text-taupe mb-2">
                             Mensaje para los novios (Opcional)
                         </label>
                         <textarea id="general-note" rows="2" placeholder="¡Felicidades Isaac y Daniela!"
