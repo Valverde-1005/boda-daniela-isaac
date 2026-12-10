@@ -357,12 +357,47 @@
                     </div>
                     <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Detalle de Amor</span>
                     <h3 class="font-serif text-3xl text-charcoal mt-1 mb-3">Lluvia de Sobres</h3>
-                    <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-6">
-                        Su presencia en nuestra boda es el mejor regalo que podemos recibir. Si desean tener un detalle adicional con nosotros para iniciar nuestro hogar, contaremos con un baúl para sobres el día del evento.
+                    <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-5">
+                        Su presencia y cariño en este día tan esperado son el mejor regalo que podemos recibir. Si además desean tener un detalle con nosotros para construir nuestro futuro hogar, tendremos un baúl para sobres el día del evento, o bien pueden hacerlo por SINPE Móvil:
                     </p>
+
+                    <!-- Opciones de SINPE Móvil -->
+                    <div class="space-y-2.5 text-left mb-5">
+                        <!-- SINPE Móvil 1 -->
+                        <div class="bg-ivory rounded-2xl p-3.5 border border-sand flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-[10px] uppercase tracking-widest text-sage font-semibold block">
+                                    <i class="fas fa-mobile-alt mr-1 text-goldDark"></i> SINPE Móvil
+                                </span>
+                                <p class="text-xs sm:text-sm font-semibold text-charcoal mt-0.5" id="sinpe-number-display-1">6141-7852</p>
+                                <p class="text-[11px] text-taupe truncate">A nombre de Isaac y Daniela</p>
+                            </div>
+                            <button type="button" onclick="copyGiftDetail('61417852', 'Número SINPE Móvil copiado')"
+                                class="shrink-0 bg-white hover:bg-gold hover:text-white text-charcoal border border-gold/40 text-[11px] font-medium px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                <i class="fas fa-copy text-goldDark"></i>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+
+                        <!-- SINPE Móvil 2 -->
+                        <div class="bg-ivory rounded-2xl p-3.5 border border-sand flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <span class="text-[10px] uppercase tracking-widest text-sage font-semibold block">
+                                    <i class="fas fa-mobile-alt mr-1 text-goldDark"></i> SINPE Móvil
+                                </span>
+                                <p class="text-xs sm:text-sm font-semibold text-charcoal mt-0.5" id="sinpe-number-display-2">8582-3273</p>
+                                <p class="text-[11px] text-taupe truncate">A nombre de Isaac y Daniela</p>
+                            </div>
+                            <button type="button" onclick="copyGiftDetail('85823273', 'Número SINPE Móvil copiado')"
+                                class="shrink-0 bg-white hover:bg-gold hover:text-white text-charcoal border border-gold/40 text-[11px] font-medium px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                <i class="fas fa-copy text-goldDark"></i>
+                                <span>Copiar</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="bg-ivory rounded-2xl p-4 border border-sand text-xs text-taupe italic">
+                <div class="bg-ivory/70 rounded-2xl p-3.5 border border-sand text-xs text-taupe italic">
                     "Gracias por ser parte de nuestra historia y acompañarnos en este nuevo capítulo."
                 </div>
             </div>
@@ -976,10 +1011,20 @@
             showToast("¡Enlace copiado listo para pegar en WhatsApp!");
         }
 
+        function copyGiftDetail(value, customToastMessage) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = value;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(customToastMessage || "¡Dato copiado al portapapeles!");
+        }
+
         function generateCustomSingleLink() {
             const raw = document.getElementById('custom-names-input').value.trim();
             if (!raw) {
-                showToast("Escribe al menos un nombre primero.");
+                showToast("Escribe al menos un nombre primero");
                 return;
             }
             const names = raw.split(',').map(n => n.trim()).filter(Boolean);
