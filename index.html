@@ -75,10 +75,10 @@
         </button>
     </header>
 
-    <!-- Pista de Audio de Fondo -->
-    <audio id="weddingSong" loop preload="auto">
-        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-wedding-piano-114141.mp3" type="audio/mpeg">
-    </audio>
+    <!-- Pista de Audio de Fondo (Reproductor invisible de YouTube: Teddy Swims - You're Still The One) -->
+    <div id="ytPlayerWrapper" class="fixed -top-96 -left-96 w-1 h-1 opacity-0 pointer-events-none overflow-hidden">
+        <div id="youtubeAudioPlayer"></div>
+    </div>
 
     <!-- Contenedor Principal Optimizado para Mobile -->
     <main class="max-w-md mx-auto relative bg-cream min-h-screen shadow-2xl border-x border-gold/10 pb-16 overflow-hidden">
@@ -530,26 +530,69 @@
     </div>
 
     <!-- SCRIPT LOGIC -->
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
-        // 1. REPRODUCTOR DE MÚSICA
-        const audio = document.getElementById('weddingSong');
+        // 1. REPRODUCTOR DE MÚSICA (YouTube IFrame API - Teddy Swims: You're Still The One)
         const musicBtn = document.getElementById('musicToggle');
         const musicText = document.getElementById('musicText');
         const musicIcon = document.getElementById('musicIcon');
+        let ytPlayer = null;
+        let isPlayerReady = false;
         let isPlaying = false;
+        let pendingPlay = false;
+
+        // Inicialización automática de la API de YouTube
+        function onYouTubeIframeAPIReady() {
+            ytPlayer = new YT.Player('youtubeAudioPlayer', {
+                height: '1',
+                width: '1',
+                videoId: '_QWZQh0YYWA',
+                playerVars: {
+                    autoplay: 0,
+                    controls: 0,
+                    disablekb: 1,
+                    fs: 0,
+                    loop: 1,
+                    playlist: '_QWZQh0YYWA', // Necesario para que el loop funcione en YouTube
+                    modestbranding: 1,
+                    playsinline: 1
+                },
+                events: {
+                    onReady: function(event) {
+                        isPlayerReady = true;
+                        event.target.setVolume(80);
+                        if (pendingPlay) {
+                            event.target.playVideo();
+                            pendingPlay = false;
+                        }
+                    },
+                    onStateChange: function(event) {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            isPlaying = true;
+                            musicText.innerText = "Pausar";
+                            musicIcon.classList.add('animate-spin');
+                        } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+                            isPlaying = false;
+                            musicText.innerText = "Música";
+                            musicIcon.classList.remove('animate-spin');
+                        }
+                    }
+                }
+            });
+        }
 
         musicBtn.addEventListener('click', () => {
-            if (isPlaying) {
-                audio.pause();
-                musicText.innerText = "Música";
-                musicIcon.classList.remove('animate-spin');
-            } else {
-                audio.play().then(() => {
-                    musicText.innerText = "Pausar";
-                    musicIcon.classList.add('animate-spin');
-                }).catch(e => console.log("Audio no permitido sin interacción previa"));
+            if (!isPlayerReady || !ytPlayer) {
+                pendingPlay = true;
+                musicText.innerText = "Cargando...";
+                return;
             }
-            isPlaying = !isPlaying;
+
+            if (isPlaying) {
+                ytPlayer.pauseVideo();
+            } else {
+                ytPlayer.playVideo();
+            }
         });
 
         // 2. CONTADOR REGRESIVO (Domingo 14 de Marzo de 2027, 2:30 PM Hora Costa Rica)
