@@ -637,7 +637,7 @@
                 </div>
                 <span class="inline-flex items-center gap-2 bg-gold/20 border border-gold/40 text-gold text-xs px-4 py-2 rounded-full">
                     <i class="fas fa-users"></i>
-                    <span id="total-groups-badge">55 Grupos</span>
+                    <span id="total-groups-badge">61 Grupos</span>
                 </span>
             </div>
 
@@ -658,137 +658,104 @@
                 </div>
             </div>
 
-            <!-- Lista Precargada de los 55 Invitados -->
+            <!-- Lista Precargada de los 61 Grupos de Invitados -->
             <div>
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="text-sm uppercase tracking-wider text-sand font-medium">Lista Precargada de Invitados</h3>
                     <input type="text" id="search-guest-admin" onkeyup="filterAdminGuests()" placeholder="Buscar invitado..."
                         class="rounded-lg bg-white/10 border border-white/20 px-3 py-1.5 text-xs text-white placeholder-white/50 focus:outline-none focus:border-gold">
                 </div>
-                
-                <div id="preloaded-guests-container" class="grid sm:grid-cols-2 gap-3 max-h-[600px] overflow-y-auto pr-1">
-                    <!-- Tarjetas generadas dinámicamente -->
+                <div id="preloaded-guests-container" class="grid sm:grid-cols-2 gap-3 max-h-[500px] overflow-y-auto pr-2">
+                    <!-- Generado dinámicamente por JS -->
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- PIE DE PÁGINA / FOOTER                     -->
-    <!-- ========================================== -->
-    <footer class="bg-night border-t border-nightBorder text-sand/80 py-12 px-4 text-center">
-        <h2 class="font-serif text-3xl text-white mb-2">Isaac <span class="text-gold italic">&amp;</span> Daniela</h2>
-        <p class="text-xs uppercase tracking-[0.25em] text-gold mb-6">14 • 03 • 2027</p>
-        <p class="text-xs text-sand/60 max-w-md mx-auto">
-            Con todo nuestro amor, esperamos celebrar juntos el inicio de nuestra vida como esposos.
-        </p>
-    </footer>
-
-    <!-- Toast de Notificación Global -->
-    <div id="toast-notification" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-nightCard text-inkLight border border-gold px-5 py-3 rounded-full shadow-2xl text-xs tracking-wide hidden items-center gap-2">
+    <!-- Notificación Toast -->
+    <div id="toast-notification" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-charcoal text-white border border-gold/50 px-5 py-3 rounded-full shadow-2xl items-center gap-2 text-xs">
         <i class="fas fa-check-circle text-gold"></i>
-        <span id="toast-message">Enlace copiado al portapapeles</span>
+        <span id="toast-message"></span>
     </div>
 
-    <!-- ========================================== -->
-    <!-- SCRIPTS DE LÓGICA, YOUTUBE API & RSVP      -->
-    <!-- ========================================== -->
     <script>
-        // Número de WhatsApp destino (Costa Rica)
+        // Número de WhatsApp de los novios para recibir confirmaciones
         const WHATSAPP_NUMBER = "50661417852";
 
-        // ==========================================
-        // FOTOS DEL CARRETE DE COMPROMISO
-        // Sube tus 7 fotos al repositorio de GitHub con estos mismos nombres
-        // ==========================================
+        // Fotos del carrete de compromiso
         const ENGAGEMENT_PHOTOS = [
-            {
-                url: "compromiso-1.jpeg",
-                caption: "El comienzo de nuestro \"para siempre\""
-            },
-            {
-                url: "compromiso-2.jpeg",
-                caption: "Cada mirada nos recuerda por qué nos elegimos"
-            },
-            {
-                url: "compromiso-3.jpeg",
-                caption: "Risas y momentos que guardaremos toda la vida"
-            },
-            {
-                url: "compromiso-4.jpeg",
-                caption: "Conectados de corazón en cada paso"
-            },
-            {
-                url: "compromiso-5.jpeg",
-                caption: "Caminando juntos hacia nuestra nueva aventura"
-            },
-            {
-                url: "compromiso-6.jpeg",
-                caption: "La alegría de celebrar nuestro amor"
-            },
-            {
-                url: "compromiso-7.jpeg",
-                caption: "Isaac & Daniela • 14 de Marzo 2027"
-            }
+            { url: "compromiso-1.jpeg", caption: 'El comienzo de nuestro "para siempre"' },
+            { url: "compromiso-2.jpeg", caption: "Cada momento contigo es mi favorito" },
+            { url: "compromiso-3.jpeg", caption: "Diciendo sí a una vida juntos" },
+            { url: "compromiso-4.jpeg", caption: "Nuestro amor, nuestra historia" },
+            { url: "compromiso-5.jpeg", caption: "Risas que duran para siempre" },
+            { url: "compromiso-6.jpeg", caption: "Caminando de la mano hacia el altar" },
+            { url: "compromiso-7.jpeg", caption: "14 de Marzo, 2027" }
         ];
 
-        // Lista precargada de invitados proporcionada por los novios
+        // Lista precargada final de invitados con tildes (61 grupos)
         const PRELOADED_GUEST_GROUPS = [
-            ["Papi", "Mami", "Fau", "Moi"],
-            ["Ross"],
-            ["Andrey"],
-            ["Abuela"],
-            ["Marlon"],
-            ["Tata", "Tita"],
-            ["Nanda", "Jhonito"],
-            ["Erick", "Katy", "Charlie"],
-            ["Leo", "Isa", "Leo"],
-            ["Balles", "Su"],
-            ["Mario", "Ana"],
-            ["Angelo"],
-            ["Maylin"],
-            ["Musculoso", "Jake"],
+            ["Danny Jim Valverde", "Maureen Ramírez"],
+            ["Fabricio Valverde"],
+            ["Moisés Valverde"],
+            ["Roselyn Matamoros"],
+            ["Andrey Cascante"],
+            ["Vilma Badilla"],
+            ["Marlon Valverde"],
+            ["Álvaro Ramírez", "Martha Fallas"],
+            ["Yoselyn Ramírez", "Johnny Aguilar"],
+            ["Erick Esquivel"],
+            ["Carlos Esquivel", "Kattia Ramírez"],
+            ["Leo Zúñiga", "Isabel Ramírez"],
+            ["Leo Zúñiga"],
+            ["Wilberth Ballestero", "Sugey López"],
+            ["Mario Arias", "Ana López"],
+            ["Ángelo Castañeda"],
+            ["Maylin Quirós"],
+            ["Christian Fallas", "Jacqueline Padilla"],
             ["Fulvio", "Zaida"],
-            ["Maribel", "Santiago"],
-            ["Nela", "Randall"],
-            ["Pucho", "Adri"],
-            ["Firu", "Yendry"],
-            ["Perro", "Karla"],
-            ["Tony"],
-            ["Josué"],
-            ["Olman"],
-            ["Mela"],
-            ["Luis"],
-            ["Naty", "Andy"],
-            ["Fernando", "Gabriela"],
-            ["Tatiana B.", "Peque"],
-            ["D. Daniel", "Daniela"],
-            ["Mauricio"],
-            ["D. Rosita"],
-            ["D Fernando", "Esposa", "D Fernando"],
-            ["Doña Tu"],
-            ["D. Carlos"],
-            ["Tío Ever", "Madrina", "Dereck"],
-            ["Cheta", "Padrino"],
-            ["T Eduardo", "T Heidy"],
-            ["Tatiana"],
-            ["María José"],
-            ["José"],
-            ["Shirley"],
-            ["Pablo"],
-            ["Desireth"],
-            ["Mile"],
-            ["Andrey", "Mile"],
-            ["Ariana"],
-            ["Valeria"],
-            ["Kevin Q"],
-            ["Andrey"],
-            ["Eduardo"],
-            ["Marisol", "Fiorella"],
-            ["Anthony", "Tonito", "Valentina"],
-            ["Kenneth", "Carmelita", "Alejandro", "Santiago"],
-            ["Susan", "Luis", "Kiara", "Joshua"],
-            ["Katherine", "Silvia", "Thiago", "Hilly"]
+            ["Santiago Elizondo", "Maribel Fallas"],
+            ["Randall Ovares", "Marianela Fallas"],
+            ["Fernando Mora", "Adriana Zambrana"],
+            ["Isaac Umaña", "Yendry Ponce"],
+            ["Carlos Hernández", "Karla Castillo"],
+            ["Tony Jiménez"],
+            ["Josué Carrillo"],
+            ["Olman Oviedo"],
+            ["Melanny Arce"],
+            ["Luis Campos"],
+            ["Andrés Carrillo", "Natalia Corrales", "Santiago Carrillo Corrales"],
+            ["Fernando Gutiérrez", "Gabriela Maroto"],
+            ["Rafael", "Tatiana Brenes"],
+            ["Daniel Mora", "Daniela Córdoba"],
+            ["Mauricio Carballo"],
+            ["Víctor Rojas"],
+            ["Rosa Guzmán"],
+            ["Fernando Rojas", "Yojania Meléndez"],
+            ["Maritza González", "Carlos Gamboa"],
+            ["Ever Mejía", "Elba González"],
+            ["Dereck Mejía"],
+            ["Alfredo González", "Liseth Ramírez"],
+            ["Eduardo González", "Heidy Vega"],
+            ["Tatiana Cordero"],
+            ["María José García"],
+            ["José Mata"],
+            ["Shirley Coto"],
+            ["Pablo Ugarte"],
+            ["Desireth Barquero"],
+            ["Andrey Fonseca", "Mileidy Mora"],
+            ["Ana Solís", "Tatiana Mora"],
+            ["Kevin Quesada"],
+            ["Juan Rafael Blanco"],
+            ["Andrey González"],
+            ["Eduardo Alvarado"],
+            ["Marisol Chaves"],
+            ["Fiorella Vindas"],
+            ["Anthony Chaves G."],
+            ["Tonito Chaves"],
+            ["Kenneth Chaves", "Carmelita Dangla", "Alejandro Ortega", "Santiago Ortega"],
+            ["Luis Acuña", "Susan Chaves", "Kiara Acuña", "Joshua Acuña"],
+            ["Katherine Alvarado", "Silvia Ureña", "Thiago Pereira", "Hillary Pereira"]
         ];
 
         // ------------------------------------------
