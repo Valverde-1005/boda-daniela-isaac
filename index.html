@@ -423,7 +423,7 @@
                 <!-- Marco de la fotografía -->
                 <div id="carousel-touch-area" class="relative overflow-hidden rounded-3xl shadow-lg border border-gold/30 bg-sand aspect-[4/5] sm:aspect-[16/10] cursor-pointer group" onclick="openPhotoLightbox()">
                     <img id="carousel-main-img" 
-                         src="compromiso-1.png" 
+                         src="compromiso-1.jpeg" 
                          alt="Sesión de compromiso Isaac y Daniela"
                          onerror="this.src='https://placehold.co/1200x800/EFECE6/6E6A63?text=Foto+de+Compromiso'"
                          class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02]">
@@ -749,6 +749,7 @@
         let ytPlayer = null;
         let isPlaying = false;
         let ytReady = false;
+        let userManuallyPaused = false;
 
         // Cargar script asíncrono de YouTube IFrame API
         const tag = document.createElement('script');
@@ -756,23 +757,61 @@
         const firstScriptTag = document.getElementsByTagName('script')[0];
         firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
 
+        function updateMusicButtonUI(playing) {
+            const btn = document.getElementById('music-toggle');
+            const icon = document.getElementById('music-icon');
+            const text = document.getElementById('music-text');
+            if (!btn || !icon || !text) return;
+
+            if (playing) {
+                btn.classList.add('music-playing', 'bg-gold', 'text-white');
+                btn.classList.remove('bg-white/90', 'text-charcoal');
+                icon.classList.remove('text-gold', 'fa-music');
+                icon.classList.add('text-white', 'fa-pause');
+                text.textContent = "Pausar";
+            } else {
+                btn.classList.remove('music-playing', 'bg-gold', 'text-white');
+                btn.classList.add('bg-white/90', 'text-charcoal');
+                icon.classList.remove('text-white', 'fa-pause');
+                icon.classList.add('text-gold', 'fa-music');
+                text.textContent = "Música";
+            }
+        }
+
+        function attemptAutoPlay() {
+            if (!ytReady || !ytPlayer || isPlaying || userManuallyPaused) return;
+            try {
+                ytPlayer.playVideo();
+            } catch (e) {
+                // El navegador puede bloquear el autoplay hasta la primera interacción
+            }
+        }
+
         function onYouTubeIframeAPIReady() {
             ytPlayer = new YT.Player('yt-audio-player', {
                 height: '0',
                 width: '0',
                 videoId: 'tu27kSOEGE4', // Canción seleccionada por los novios
                 playerVars: {
-                    'autoplay': 0,
+                    'autoplay': 1,
                     'controls': 0,
                     'loop': 1,
+                    'playsinline': 1,
                     'playlist': 'tu27kSOEGE4' // Requerido por YouTube para bucle continuo
                 },
                 events: {
                     'onReady': function() {
                         ytReady = true;
+                        attemptAutoPlay();
                     },
                     'onStateChange': function(event) {
-                        if (event.data === YT.PlayerState.ENDED) {
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            isPlaying = true;
+                            updateMusicButtonUI(true);
+                        } else if (event.data === YT.PlayerState.PAUSED) {
+                            isPlaying = false;
+                            updateMusicButtonUI(false);
+                        } else if (event.data === YT.PlayerState.ENDED) {
                             ytPlayer.playVideo();
                         }
                     }
@@ -780,32 +819,39 @@
             });
         }
 
-        function toggleMusic() {
-            const btn = document.getElementById('music-toggle');
-            const icon = document.getElementById('music-icon');
-            const text = document.getElementById('music-text');
+        // Activar automáticamente en el primer toque, clic o interacción si el navegador bloqueó el autoplay inicial
+        function handleFirstInteraction(e) {
+            if (e.target && e.target.closest && e.target.closest('#music-toggle')) return;
+            if (!isPlaying && !userManuallyPaused && ytReady) {
+                attemptAutoPlay();
+            }
+            if (isPlaying) {
+                document.removeEventListener('click', handleFirstInteraction);
+                document.removeEventListener('touchstart', handleFirstInteraction);
+                document.removeEventListener('keydown', handleFirstInteraction);
+            }
+        }
 
+        document.addEventListener('click', handleFirstInteraction);
+        document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
+        document.addEventListener('keydown', handleFirstInteraction);
+
+        function toggleMusic() {
             if (!ytReady || !ytPlayer) {
                 showToast("Cargando reproductor de música, intenta de nuevo...");
                 return;
             }
 
             if (!isPlaying) {
+                userManuallyPaused = false;
                 ytPlayer.playVideo();
                 isPlaying = true;
-                btn.classList.add('music-playing', 'bg-gold', 'text-white');
-                btn.classList.remove('bg-white/90', 'text-charcoal');
-                icon.classList.remove('text-gold', 'fa-music');
-                icon.classList.add('text-white', 'fa-pause');
-                text.textContent = "Pausar";
+                updateMusicButtonUI(true);
             } else {
+                userManuallyPaused = true;
                 ytPlayer.pauseVideo();
                 isPlaying = false;
-                btn.classList.remove('music-playing', 'bg-gold', 'text-white');
-                btn.classList.add('bg-white/90', 'text-charcoal');
-                icon.classList.remove('text-white', 'fa-pause');
-                icon.classList.add('text-gold', 'fa-music');
-                text.textContent = "Música";
+                updateMusicButtonUI(false);
             }
         }
 
