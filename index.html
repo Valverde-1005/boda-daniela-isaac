@@ -104,7 +104,34 @@
 
         /* Filtro editorial cálido tipo película (verdes profundos, sombras suaves y calidez) */
         .photo-film-filter {
-            filter: contrast(0.94) brightness(0.92) saturate(0.82) sepia(0.24) hue-rotate(-6deg);
+            filter: contrast(1.06) brightness(0.86) saturate(0.70) sepia(0.32) hue-rotate(-8deg);
+        }
+
+        /* Acabado Vintage Film / Moody Wedding: grano analógico y viñeta cinematográfica */
+        #carousel-touch-area::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at center, rgba(197, 168, 128, 0.08) 0%, rgba(18, 14, 10, 0.36) 100%);
+            mix-blend-mode: multiply;
+            z-index: 1;
+        }
+
+        #carousel-touch-area::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.14;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+            z-index: 2;
+        }
+
+        #carousel-touch-area > div {
+            z-index: 3;
         }
     </style>
 </head>
