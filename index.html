@@ -34,7 +34,13 @@
                         gold: '#C5A880',
                         goldDark: '#A68960',
                         charcoal: '#2C2C2C',
-                        taupe: '#6E6A63'
+                        taupe: '#6E6A63',
+                        night: '#121210',
+                        nightCard: '#1C1B18',
+                        nightSurface: '#24221E',
+                        nightBorder: '#34302A',
+                        inkLight: '#F3EFEA',
+                        inkMuted: '#B8B1A6'
                     }
                 }
             }
@@ -43,9 +49,18 @@
 
     <style>
         /* Estilos personalizados para animaciones suaves y detalles elegantes */
+        :root {
+            color-scheme: dark;
+        }
+
+        html {
+            color-scheme: dark;
+            background-color: #121210;
+        }
+
         body {
-            background-color: #FAF8F5;
-            color: #2C2C2C;
+            background-color: #121210;
+            color: #F3EFEA;
             overflow-x: hidden;
         }
 
@@ -86,16 +101,21 @@
         .music-playing {
             animation: pulse-soft 2s infinite ease-in-out;
         }
+
+        /* Filtro editorial cálido tipo película (verdes profundos, sombras suaves y calidez) */
+        .photo-film-filter {
+            filter: contrast(0.94) brightness(0.92) saturate(0.82) sepia(0.24) hue-rotate(-6deg);
+        }
     </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold selection:text-white">
+<body class="font-sans antialiased bg-night text-inkLight selection:bg-gold selection:text-night">
 
     <!-- Reproductor Invisible de YouTube (Teddy Swims - You're Still The One) -->
     <div id="yt-audio-player" class="hidden pointer-events-none" aria-hidden="true"></div>
 
     <!-- Botón Flotante de Música Ambiental -->
     <button id="music-toggle" onclick="toggleMusic()" aria-label="Reproducir o pausar música"
-        class="fixed top-5 right-5 z-50 bg-white/90 backdrop-blur-md border border-gold/40 text-charcoal px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-xs uppercase tracking-widest hover:bg-gold hover:text-white transition-all duration-300">
+        class="fixed top-5 right-5 z-50 bg-nightCard/95 backdrop-blur-md border border-gold/50 text-inkLight px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-xs uppercase tracking-widest hover:bg-gold hover:text-night transition-all duration-300">
         <i id="music-icon" class="fas fa-music text-gold"></i>
         <span id="music-text" class="hidden sm:inline">Música</span>
     </button>
@@ -108,9 +128,9 @@
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80" 
                  alt="Isaac y Daniela" 
-                 onerror="this.src='https://placehold.co/1920x1080/EFECE6/6E6A63?text=Isaac+%26+Daniela'"
-                 class="w-full h-full object-cover object-center scale-105 filter brightness-75">
-            <div class="absolute inset-0 bg-gradient-to-b from-black/50 via-black/35 to-ivory"></div>
+                 onerror="this.src='https://placehold.co/1920x1080/1C1B18/C5A880?text=Isaac+%26+Daniela'"
+                 class="w-full h-full object-cover object-center scale-105">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-night"></div>
         </div>
 
         <!-- Contenido Principal de Portada -->
@@ -160,27 +180,27 @@
     <!-- ========================================== -->
     <!-- SECCIÓN 2: CUENTA REGRESIVA EN TIEMPO REAL -->
     <!-- ========================================== -->
-    <section id="cuenta-regresiva" class="py-16 sm:py-20 px-4 bg-ivory relative">
+    <section id="cuenta-regresiva" class="py-16 sm:py-20 px-4 bg-night relative">
         <div class="max-w-4xl mx-auto text-center fade-in-up">
-            <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Faltan tan solo</span>
-            <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2 mb-10">Para el Gran Día</h2>
+            <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Faltan tan solo</span>
+            <h2 class="font-serif text-4xl sm:text-5xl text-inkLight mt-2 mb-10">Para el Gran Día</h2>
             
             <div class="grid grid-cols-4 gap-3 sm:gap-6 max-w-2xl mx-auto">
-                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
-                    <span id="days" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Días</span>
+                <div class="bg-nightCard border border-nightBorder rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="days" class="font-serif text-3xl sm:text-5xl font-semibold text-gold block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-inkMuted mt-1 block">Días</span>
                 </div>
-                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
-                    <span id="hours" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Horas</span>
+                <div class="bg-nightCard border border-nightBorder rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="hours" class="font-serif text-3xl sm:text-5xl font-semibold text-gold block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-inkMuted mt-1 block">Horas</span>
                 </div>
-                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
-                    <span id="minutes" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Minutos</span>
+                <div class="bg-nightCard border border-nightBorder rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="minutes" class="font-serif text-3xl sm:text-5xl font-semibold text-gold block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-inkMuted mt-1 block">Minutos</span>
                 </div>
-                <div class="bg-white border border-sand rounded-2xl p-4 sm:p-6 shadow-sm">
-                    <span id="seconds" class="font-serif text-3xl sm:text-5xl font-semibold text-goldDark block">00</span>
-                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-taupe mt-1 block">Segundos</span>
+                <div class="bg-nightCard border border-nightBorder rounded-2xl p-4 sm:p-6 shadow-sm">
+                    <span id="seconds" class="font-serif text-3xl sm:text-5xl font-semibold text-gold block">00</span>
+                    <span class="text-[10px] sm:text-xs uppercase tracking-widest text-inkMuted mt-1 block">Segundos</span>
                 </div>
             </div>
         </div>
@@ -189,62 +209,62 @@
     <!-- ========================================== -->
     <!-- SECCIÓN 3: CEREMONIA Y RECEPCIÓN (WAZE)     -->
     <!-- ========================================== -->
-    <section class="py-16 sm:py-24 px-4 bg-sand/60">
+    <section class="py-16 sm:py-24 px-4 bg-nightCard/80 border-y border-nightBorder/70">
         <div class="max-w-5xl mx-auto fade-in-up">
             <div class="text-center mb-14">
-                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Dónde &amp; Cuándo</span>
-                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Ceremonia &amp; Recepción</h2>
-                <p class="text-sm text-taupe mt-3 max-w-lg mx-auto">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Dónde &amp; Cuándo</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-inkLight mt-2">Ceremonia &amp; Recepción</h2>
+                <p class="text-sm text-inkMuted mt-3 max-w-lg mx-auto">
                     Con la bendición de Dios y nuestros padres, tenemos el honor de invitarles a celebrar nuestra unión.
                 </p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8">
                 <!-- Tarjeta Ceremonia -->
-                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-sand text-center flex flex-col justify-between hover:shadow-md transition-shadow">
+                <div class="bg-nightSurface rounded-3xl p-8 sm:p-10 shadow-sm border border-nightBorder text-center flex flex-col justify-between hover:border-gold/40 transition-colors">
                     <div>
-                        <div class="w-16 h-16 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-6 text-goldDark text-2xl">
+                        <div class="w-16 h-16 rounded-full bg-night border border-gold/40 flex items-center justify-center mx-auto mb-6 text-gold text-2xl">
                             <i class="fas fa-church"></i>
                         </div>
-                        <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Ceremonia Religiosa</span>
-                        <h3 class="font-serif text-3xl text-charcoal mt-2 mb-3">Templo Antiguo de San Pablo</h3>
-                        <p class="text-sm text-taupe leading-relaxed mb-4">
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Ceremonia Religiosa</span>
+                        <h3 class="font-serif text-3xl text-inkLight mt-2 mb-3">Templo Antiguo de San Pablo</h3>
+                        <p class="text-sm text-inkMuted leading-relaxed mb-4">
                             San Pablo de Heredia, Costa Rica
                         </p>
-                        <div class="inline-flex items-center gap-2 text-charcoal font-medium text-sm bg-ivory px-4 py-2 rounded-full border border-sand mb-6">
-                            <i class="far fa-clock text-goldDark"></i>
+                        <div class="inline-flex items-center gap-2 text-inkLight font-medium text-sm bg-night px-4 py-2 rounded-full border border-nightBorder mb-6">
+                            <i class="far fa-clock text-gold"></i>
                             <span>2:30 PM (Puntual)</span>
                         </div>
                     </div>
                     
                     <a href="https://waze.com/ul?q=Templo%20Antiguo%20de%20San%20Pablo%20de%20Heredia&navigate=yes" 
                        target="_blank" rel="noopener noreferrer"
-                       class="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-white text-xs uppercase tracking-widest py-3.5 px-6 rounded-full hover:bg-goldDark transition-colors">
+                       class="w-full inline-flex items-center justify-center gap-2 bg-gold text-night font-semibold text-xs uppercase tracking-widest py-3.5 px-6 rounded-full hover:bg-goldDark hover:text-white transition-colors">
                         <i class="fab fa-waze text-base"></i>
                         <span>Abrir en Waze</span>
                     </a>
                 </div>
 
                 <!-- Tarjeta Recepción -->
-                <div class="bg-white rounded-3xl p-8 sm:p-10 shadow-sm border border-sand text-center flex flex-col justify-between hover:shadow-md transition-shadow">
+                <div class="bg-nightSurface rounded-3xl p-8 sm:p-10 shadow-sm border border-nightBorder text-center flex flex-col justify-between hover:border-gold/40 transition-colors">
                     <div>
-                        <div class="w-16 h-16 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-6 text-goldDark text-2xl">
+                        <div class="w-16 h-16 rounded-full bg-night border border-gold/40 flex items-center justify-center mx-auto mb-6 text-gold text-2xl">
                             <i class="fas fa-champagne-glasses"></i>
                         </div>
-                        <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Recepción &amp; Fiesta</span>
-                        <h3 class="font-serif text-3xl text-charcoal mt-2 mb-3">Centro de Eventos Tierra Nueva</h3>
-                        <p class="text-sm text-taupe leading-relaxed mb-4">
+                        <span class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Recepción &amp; Fiesta</span>
+                        <h3 class="font-serif text-3xl text-inkLight mt-2 mb-3">Centro de Eventos Tierra Nueva</h3>
+                        <p class="text-sm text-inkMuted leading-relaxed mb-4">
                             Heredia, Costa Rica
                         </p>
-                        <div class="inline-flex items-center gap-2 text-charcoal font-medium text-sm bg-ivory px-4 py-2 rounded-full border border-sand mb-6">
-                            <i class="far fa-clock text-goldDark"></i>
+                        <div class="inline-flex items-center gap-2 text-inkLight font-medium text-sm bg-night px-4 py-2 rounded-full border border-nightBorder mb-6">
+                            <i class="far fa-clock text-gold"></i>
                             <span>4:00 PM — Al finalizar la ceremonia</span>
                         </div>
                     </div>
                     
                     <a href="https://waze.com/ul?q=Centro%20de%20Eventos%20Tierra%20Nueva%20Heredia&navigate=yes" 
                        target="_blank" rel="noopener noreferrer"
-                       class="w-full inline-flex items-center justify-center gap-2 bg-charcoal text-white text-xs uppercase tracking-widest py-3.5 px-6 rounded-full hover:bg-goldDark transition-colors">
+                       class="w-full inline-flex items-center justify-center gap-2 bg-gold text-night font-semibold text-xs uppercase tracking-widest py-3.5 px-6 rounded-full hover:bg-goldDark hover:text-white transition-colors">
                         <i class="fab fa-waze text-base"></i>
                         <span>Abrir en Waze</span>
                     </a>
@@ -256,63 +276,63 @@
     <!-- ========================================== -->
     <!-- SECCIÓN 4: ITINERARIO DEL DÍA              -->
     <!-- ========================================== -->
-    <section class="py-16 sm:py-24 px-4 bg-ivory">
+    <section class="py-16 sm:py-24 px-4 bg-night">
         <div class="max-w-3xl mx-auto fade-in-up">
             <div class="text-center mb-14">
-                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Minuto a Minuto</span>
-                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Itinerario del Día</h2>
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Minuto a Minuto</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-inkLight mt-2">Itinerario del Día</h2>
             </div>
 
             <div class="relative timeline-line space-y-10">
                 <!-- Evento 1 -->
                 <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
                     <div class="md:w-5/12 md:text-right md:pr-8">
-                        <span class="text-goldDark font-semibold text-sm tracking-wider">2:30 PM</span>
-                        <h4 class="font-serif text-2xl text-charcoal">Ceremonia Religiosa</h4>
-                        <p class="text-xs text-taupe mt-1">Templo Antiguo de San Pablo</p>
+                        <span class="text-gold font-semibold text-sm tracking-wider">2:30 PM</span>
+                        <h4 class="font-serif text-2xl text-inkLight">Ceremonia Religiosa</h4>
+                        <p class="text-xs text-inkMuted mt-1">Templo Antiguo de San Pablo</p>
                     </div>
-                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-gold border-4 border-ivory transform md:-translate-x-1/2 flex items-center justify-center shadow"></div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-gold border-4 border-night transform md:-translate-x-1/2 flex items-center justify-center shadow"></div>
                     <div class="md:w-5/12 md:pl-8 hidden md:block">
-                        <i class="fas fa-rings-wedding text-sage/60 text-xl"></i>
+                        <i class="fas fa-rings-wedding text-gold/70 text-xl"></i>
                     </div>
                 </div>
 
                 <!-- Evento 2 -->
                 <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
                     <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
-                        <i class="fas fa-cocktail text-sage/60 text-xl"></i>
+                        <i class="fas fa-cocktail text-gold/70 text-xl"></i>
                     </div>
-                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-sage border-4 border-ivory transform md:-translate-x-1/2 shadow"></div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-sage border-4 border-night transform md:-translate-x-1/2 shadow"></div>
                     <div class="md:w-5/12 md:pl-8">
-                        <span class="text-goldDark font-semibold text-sm tracking-wider">3:45 PM</span>
-                        <h4 class="font-serif text-2xl text-charcoal">Bienvenida</h4>
-                        <p class="text-xs text-taupe mt-1">Centro de Eventos Tierra Nueva</p>
+                        <span class="text-gold font-semibold text-sm tracking-wider">3:45 PM</span>
+                        <h4 class="font-serif text-2xl text-inkLight">Bienvenida</h4>
+                        <p class="text-xs text-inkMuted mt-1">Centro de Eventos Tierra Nueva</p>
                     </div>
                 </div>
 
                 <!-- Evento 3 -->
                 <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
                     <div class="md:w-5/12 md:text-right md:pr-8">
-                        <span class="text-goldDark font-semibold text-sm tracking-wider">4:00 PM</span>
-                        <h4 class="font-serif text-2xl text-charcoal">Entrada de los Novios &amp; Brindis</h4>
-                        <p class="text-xs text-taupe mt-1">Primer baile y palabras especiales</p>
+                        <span class="text-gold font-semibold text-sm tracking-wider">4:00 PM</span>
+                        <h4 class="font-serif text-2xl text-inkLight">Entrada de los Novios &amp; Brindis</h4>
+                        <p class="text-xs text-inkMuted mt-1">Primer baile y palabras especiales</p>
                     </div>
-                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-gold border-4 border-ivory transform md:-translate-x-1/2 shadow"></div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-gold border-4 border-night transform md:-translate-x-1/2 shadow"></div>
                     <div class="md:w-5/12 md:pl-8 hidden md:block">
-                        <i class="fas fa-heart text-sage/60 text-xl"></i>
+                        <i class="fas fa-heart text-gold/70 text-xl"></i>
                     </div>
                 </div>
 
                 <!-- Evento 4 -->
                 <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between pl-14 md:pl-0">
                     <div class="md:w-5/12 md:text-right md:pr-8 hidden md:block">
-                        <i class="fas fa-utensils text-sage/60 text-xl"></i>
+                        <i class="fas fa-utensils text-gold/70 text-xl"></i>
                     </div>
-                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-sage border-4 border-ivory transform md:-translate-x-1/2 shadow"></div>
+                    <div class="absolute left-3 md:left-1/2 w-6 h-6 rounded-full bg-sage border-4 border-night transform md:-translate-x-1/2 shadow"></div>
                     <div class="md:w-5/12 md:pl-8">
-                        <span class="text-goldDark font-semibold text-sm tracking-wider">4:30 PM</span>
-                        <h4 class="font-serif text-2xl text-charcoal">Celebración</h4>
-                        <p class="text-xs text-taupe mt-1">¡A disfrutar y bailar juntos!</p>
+                        <span class="text-gold font-semibold text-sm tracking-wider">4:30 PM</span>
+                        <h4 class="font-serif text-2xl text-inkLight">Celebración</h4>
+                        <p class="text-xs text-inkMuted mt-1">¡A disfrutar y bailar juntos!</p>
                     </div>
                 </div>
             </div>
@@ -322,83 +342,83 @@
     <!-- ========================================== -->
     <!-- SECCIÓN 5: CÓDIGO DE VESTIMENTA & REGALOS  -->
     <!-- ========================================== -->
-    <section class="py-16 sm:py-24 px-4 bg-sand/60">
+    <section class="py-16 sm:py-24 px-4 bg-nightCard/80 border-y border-nightBorder/70">
         <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-8 fade-in-up">
             
             <!-- Código de Vestimenta -->
-            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-sand shadow-sm text-center">
-                <div class="w-14 h-14 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-5 text-goldDark text-xl">
+            <div class="bg-nightSurface rounded-3xl p-8 sm:p-10 border border-nightBorder shadow-sm text-center">
+                <div class="w-14 h-14 rounded-full bg-night border border-gold/40 flex items-center justify-center mx-auto mb-5 text-gold text-xl">
                     <i class="fas fa-user-tie"></i>
                 </div>
-                <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Etiqueta</span>
-                <h3 class="font-serif text-3xl text-charcoal mt-1 mb-3">Código de Vestimenta</h3>
-                <p class="font-medium text-charcoal text-base mb-2">Formal</p>
-                <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-6">
+                <span class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Etiqueta</span>
+                <h3 class="font-serif text-3xl text-inkLight mt-1 mb-3">Código de Vestimenta</h3>
+                <p class="font-medium text-inkLight text-base mb-2">Formal</p>
+                <p class="text-xs sm:text-sm text-inkMuted leading-relaxed mb-6">
                     Nos encantaría verles lucir elegantes en este día tan especial. Agradecemos reservar el color blanco y beige claro exclusivamente para la novia.
                 </p>
                 
                 <!-- Paleta sugerida -->
-                <div class="pt-4 border-t border-sand">
-                    <p class="text-[11px] uppercase tracking-widest text-taupe mb-3">Tonos sugeridos</p>
+                <div class="pt-4 border-t border-nightBorder">
+                    <p class="text-[11px] uppercase tracking-widest text-inkMuted mb-3">Tonos sugeridos</p>
                     <div class="flex items-center justify-center gap-3">
-                        <span class="w-7 h-7 rounded-full bg-[#164236] border border-black/10 shadow-inner" title="Verde Esmeralda Oscuro"></span>
-                        <span class="w-7 h-7 rounded-full bg-[#1A3A4A] border border-black/10 shadow-inner" title="Azul Petróleo"></span>
-                        <span class="w-7 h-7 rounded-full bg-[#3C213B] border border-black/10 shadow-inner" title="Uva / Berenjena"></span>
-                        <span class="w-7 h-7 rounded-full bg-[#162238] border border-black/10 shadow-inner" title="Azul Noche"></span>
-                        <span class="w-7 h-7 rounded-full bg-[#5C462A] border border-black/10 shadow-inner" title="Bronce Oscuro"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#164236] border border-white/20 shadow-inner" title="Verde Esmeralda Oscuro"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#1A3A4A] border border-white/20 shadow-inner" title="Azul Petróleo"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#3C213B] border border-white/20 shadow-inner" title="Uva / Berenjena"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#162238] border border-white/20 shadow-inner" title="Azul Noche"></span>
+                        <span class="w-7 h-7 rounded-full bg-[#5C462A] border border-white/20 shadow-inner" title="Bronce Oscuro"></span>
                     </div>
                 </div>
             </div>
 
             <!-- Mesa de Regalos / Lluvia de Sobres -->
-            <div class="bg-white rounded-3xl p-8 sm:p-10 border border-sand shadow-sm text-center flex flex-col justify-between">
+            <div class="bg-nightSurface rounded-3xl p-8 sm:p-10 border border-nightBorder shadow-sm text-center flex flex-col justify-between">
                 <div>
-                    <div class="w-14 h-14 rounded-full bg-ivory border border-gold/40 flex items-center justify-center mx-auto mb-5 text-goldDark text-xl">
+                    <div class="w-14 h-14 rounded-full bg-night border border-gold/40 flex items-center justify-center mx-auto mb-5 text-gold text-xl">
                         <i class="fas fa-envelope-open-text"></i>
                     </div>
-                    <span class="text-xs uppercase tracking-[0.25em] text-sage font-medium">Detalle de Amor</span>
-                    <h3 class="font-serif text-3xl text-charcoal mt-1 mb-3">Lluvia de Sobres</h3>
-                    <p class="text-xs sm:text-sm text-taupe leading-relaxed mb-5">
+                    <span class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Detalle de Amor</span>
+                    <h3 class="font-serif text-3xl text-inkLight mt-1 mb-3">Lluvia de Sobres</h3>
+                    <p class="text-xs sm:text-sm text-inkMuted leading-relaxed mb-5">
                         Su presencia y cariño en este día tan esperado son el mejor regalo que podemos recibir. Si además desean tener un detalle con nosotros para construir nuestro futuro hogar, tendremos un baúl para sobres el día del evento, o bien pueden hacerlo por SINPE Móvil:
                     </p>
 
                     <!-- Opciones de SINPE Móvil -->
                     <div class="space-y-2.5 text-left mb-5">
                         <!-- SINPE Móvil 1 -->
-                        <div class="bg-ivory rounded-2xl p-3.5 border border-sand flex items-center justify-between gap-2">
+                        <div class="bg-night rounded-2xl p-3.5 border border-nightBorder flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <span class="text-[10px] uppercase tracking-widest text-sage font-semibold block">
-                                    <i class="fas fa-mobile-alt mr-1 text-goldDark"></i> SINPE Móvil
+                                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold block">
+                                    <i class="fas fa-mobile-alt mr-1 text-gold"></i> SINPE Móvil
                                 </span>
-                                <p class="text-xs sm:text-sm font-semibold text-charcoal mt-0.5" id="sinpe-number-display-1">6141-7852</p>
-                                <p class="text-[11px] text-taupe truncate">A nombre de Isaac y Daniela</p>
+                                <p class="text-xs sm:text-sm font-semibold text-inkLight mt-0.5" id="sinpe-number-display-1">6141-7852</p>
+                                <p class="text-[11px] text-inkMuted truncate">A nombre de Isaac y Daniela</p>
                             </div>
                             <button type="button" onclick="copyGiftDetail('61417852', 'Número SINPE Móvil copiado')"
-                                class="shrink-0 bg-white hover:bg-gold hover:text-white text-charcoal border border-gold/40 text-[11px] font-medium px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
-                                <i class="fas fa-copy text-goldDark"></i>
+                                class="shrink-0 bg-nightCard hover:bg-gold hover:text-night text-inkLight border border-gold/40 text-[11px] font-medium px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                <i class="fas fa-copy text-gold"></i>
                                 <span>Copiar</span>
                             </button>
                         </div>
 
                         <!-- SINPE Móvil 2 -->
-                        <div class="bg-ivory rounded-2xl p-3.5 border border-sand flex items-center justify-between gap-2">
+                        <div class="bg-night rounded-2xl p-3.5 border border-nightBorder flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <span class="text-[10px] uppercase tracking-widest text-sage font-semibold block">
-                                    <i class="fas fa-mobile-alt mr-1 text-goldDark"></i> SINPE Móvil
+                                <span class="text-[10px] uppercase tracking-widest text-gold font-semibold block">
+                                    <i class="fas fa-mobile-alt mr-1 text-gold"></i> SINPE Móvil
                                 </span>
-                                <p class="text-xs sm:text-sm font-semibold text-charcoal mt-0.5" id="sinpe-number-display-2">8582-3273</p>
-                                <p class="text-[11px] text-taupe truncate">A nombre de Isaac y Daniela</p>
+                                <p class="text-xs sm:text-sm font-semibold text-inkLight mt-0.5" id="sinpe-number-display-2">8582-3273</p>
+                                <p class="text-[11px] text-inkMuted truncate">A nombre de Isaac y Daniela</p>
                             </div>
                             <button type="button" onclick="copyGiftDetail('85823273', 'Número SINPE Móvil copiado')"
-                                class="shrink-0 bg-white hover:bg-gold hover:text-white text-charcoal border border-gold/40 text-[11px] font-medium px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
-                                <i class="fas fa-copy text-goldDark"></i>
+                                class="shrink-0 bg-nightCard hover:bg-gold hover:text-night text-inkLight border border-gold/40 text-[11px] font-medium px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                                <i class="fas fa-copy text-gold"></i>
                                 <span>Copiar</span>
                             </button>
                         </div>
                     </div>
                 </div>
                 
-                <div class="bg-ivory/70 rounded-2xl p-3.5 border border-sand text-xs text-taupe italic">
+                <div class="bg-night/70 rounded-2xl p-3.5 border border-nightBorder text-xs text-inkMuted italic">
                     "Gracias por ser parte de nuestra historia y acompañarnos en este nuevo capítulo."
                 </div>
             </div>
@@ -409,12 +429,12 @@
     <!-- ========================================== -->
     <!-- SECCIÓN 5.5: CARRETE FOTOS DEL COMPROMISO  -->
     <!-- ========================================== -->
-    <section id="galeria-compromiso" class="py-16 sm:py-24 px-4 bg-ivory border-t border-sand/70">
+    <section id="galeria-compromiso" class="py-16 sm:py-24 px-4 bg-night border-t border-nightBorder/70">
         <div class="max-w-5xl mx-auto fade-in-up">
             <div class="text-center mb-12">
-                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Nuestros Momentos</span>
-                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Nuestro Compromiso</h2>
-                <p class="text-xs sm:text-sm text-taupe mt-3 max-w-md mx-auto">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Nuestros Momentos</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-inkLight mt-2">Nuestro Compromiso</h2>
+                <p class="text-xs sm:text-sm text-inkMuted mt-3 max-w-md mx-auto">
                     Un pequeño vistazo a este capítulo tan especial que nos trajo hasta aquí. Toca cualquier foto para ampliarla.
                 </p>
             </div>
@@ -422,15 +442,15 @@
             <!-- Contenedor Principal del Carrete -->
             <div class="relative max-w-3xl mx-auto">
                 <!-- Marco de la fotografía -->
-                <div id="carousel-touch-area" class="relative overflow-hidden rounded-3xl shadow-lg border border-gold/30 bg-sand aspect-[4/5] sm:aspect-[16/10] cursor-pointer group" onclick="openPhotoLightbox()">
+                <div id="carousel-touch-area" class="relative overflow-hidden rounded-3xl shadow-lg border border-gold/30 bg-nightCard aspect-[4/5] sm:aspect-[16/10] cursor-pointer group" onclick="openPhotoLightbox()">
                     <img id="carousel-main-img" 
                          src="compromiso-1.jpeg" 
                          alt="Sesión de compromiso Isaac y Daniela"
-                         onerror="this.src='https://placehold.co/1200x800/EFECE6/6E6A63?text=Foto+de+Compromiso'"
-                         class="w-full h-full object-cover object-center transition-all duration-700 ease-out group-hover:scale-[1.02]">
+                         onerror="this.src='https://placehold.co/1200x800/1C1B18/C5A880?text=Foto+de+Compromiso'"
+                         class="w-full h-full object-cover object-center photo-film-filter transition-all duration-700 ease-out group-hover:scale-[1.02]">
                     
                     <!-- Gradiente inferior con leyenda -->
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent p-6 sm:p-8 text-white">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-6 sm:p-8 text-white">
                         <div class="flex items-end justify-between gap-4">
                             <div>
                                 <span id="carousel-counter" class="text-[11px] uppercase tracking-[0.25em] text-gold font-medium block mb-1">
@@ -449,13 +469,13 @@
 
                 <!-- Botón Anterior -->
                 <button onclick="prevPhoto(event)" aria-label="Foto anterior"
-                    class="absolute left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/90 hover:bg-gold text-charcoal hover:text-white border border-gold/30 shadow-md flex items-center justify-center transition-all">
+                    class="absolute left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-nightCard/95 hover:bg-gold text-inkLight hover:text-night border border-gold/40 shadow-md flex items-center justify-center transition-all">
                     <i class="fas fa-chevron-left text-sm"></i>
                 </button>
 
                 <!-- Botón Siguiente -->
                 <button onclick="nextPhoto(event)" aria-label="Foto siguiente"
-                    class="absolute right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white/90 hover:bg-gold text-charcoal hover:text-white border border-gold/30 shadow-md flex items-center justify-center transition-all">
+                    class="absolute right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-nightCard/95 hover:bg-gold text-inkLight hover:text-night border border-gold/40 shadow-md flex items-center justify-center transition-all">
                     <i class="fas fa-chevron-right text-sm"></i>
                 </button>
 
@@ -474,7 +494,7 @@
             <i class="fas fa-times"></i>
         </button>
         <div class="max-w-4xl max-h-[88vh] flex flex-col items-center" onclick="event.stopPropagation()">
-            <img id="lightbox-img" src="" alt="Foto ampliada" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/15">
+            <img id="lightbox-img" src="" alt="Foto ampliada" class="max-h-[78vh] w-auto rounded-2xl shadow-2xl object-contain border border-white/15 photo-film-filter">
             <p id="lightbox-caption" class="font-serif italic text-lg sm:text-xl text-sand mt-4 text-center"></p>
         </div>
     </div>
@@ -482,21 +502,21 @@
     <!-- ========================================== -->
     <!-- SECCIÓN 6: CONFIRMACIÓN DE ASISTENCIA (RSVP)-->
     <!-- ========================================== -->
-    <section id="rsvp" class="py-16 sm:py-24 px-4 bg-sand/40">
+    <section id="rsvp" class="py-16 sm:py-24 px-4 bg-nightCard/80 border-t border-nightBorder/70">
         <div class="max-w-xl mx-auto fade-in-up">
             <div class="text-center mb-10">
-                <span class="text-xs uppercase tracking-[0.3em] text-sage font-medium">Acompáñanos</span>
-                <h2 class="font-serif text-4xl sm:text-5xl text-charcoal mt-2">Confirmación de Asistencia</h2>
-                <p class="text-xs sm:text-sm text-taupe mt-3">
+                <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium">Acompáñanos</span>
+                <h2 class="font-serif text-4xl sm:text-5xl text-inkLight mt-2">Confirmación de Asistencia</h2>
+                <p class="text-xs sm:text-sm text-inkMuted mt-3">
                     Por favor confírmanos tu asistencia antes del <strong>1 de Febrero, 2027</strong> para organizar cada detalle con cariño.
                 </p>
             </div>
 
-            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-sand">
+            <div class="bg-nightSurface rounded-3xl p-6 sm:p-10 shadow-sm border border-nightBorder">
                 <!-- MODO A: Formulario Personalizado (Cuando viene #invitados= o ?invitados= en la URL) -->
                 <div id="rsvp-personalized-mode" class="hidden space-y-6">
-                    <div class="bg-ivory border border-gold/30 rounded-2xl p-4 text-center">
-                        <p class="text-xs text-taupe">Marca las personas de tu invitación que asistirán:</p>
+                    <div class="bg-night border border-gold/30 rounded-2xl p-4 text-center">
+                        <p class="text-xs text-inkMuted">Marca las personas de tu invitación que asistirán:</p>
                     </div>
 
                     <div id="individual-guests-list" class="space-y-3">
@@ -504,11 +524,11 @@
                     </div>
 
                     <div>
-                        <label for="guest-note-personalized" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                        <label for="guest-note-personalized" class="block text-xs uppercase tracking-wider text-inkMuted mb-2">
                             Mensaje o restricción alimentaria (Opcional)
                         </label>
                         <textarea id="guest-note-personalized" rows="2" placeholder="¡Qué emoción acompañarlos! / Alergias..."
-                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold"></textarea>
+                            class="w-full rounded-xl border border-nightBorder bg-night px-4 py-3 text-sm text-inkLight placeholder-inkMuted/60 focus:outline-none focus:border-gold"></textarea>
                     </div>
 
                     <button onclick="sendPersonalizedWhatsApp()"
@@ -521,31 +541,31 @@
                 <!-- MODO B: Formulario General (Cuando entran al enlace base sin parámetros) -->
                 <div id="rsvp-general-mode" class="space-y-5">
                     <div>
-                        <label for="general-name" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                        <label for="general-name" class="block text-xs uppercase tracking-wider text-inkMuted mb-2">
                             Nombre completo *
                         </label>
                         <input type="text" id="general-name" placeholder="Escribe tu nombre y apellido"
-                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                            class="w-full rounded-xl border border-nightBorder bg-night px-4 py-3 text-sm text-inkLight placeholder-inkMuted/60 focus:outline-none focus:border-gold">
                     </div>
 
                     <div class="grid sm:grid-cols-2 gap-4">
                         <div>
-                            <label for="general-attendance" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                            <label for="general-attendance" class="block text-xs uppercase tracking-wider text-inkMuted mb-2">
                                 ¿Asistirás?
                             </label>
                             <select id="general-attendance"
-                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                                class="w-full rounded-xl border border-nightBorder bg-night px-4 py-3 text-sm text-inkLight focus:outline-none focus:border-gold">
                                 <option value="Sí, asistiré con mucho gusto">Sí, asistiré</option>
                                 <option value="Lamentablemente no podré asistir">No podré asistir</option>
                             </select>
                         </div>
 
                         <div>
-                            <label for="general-guests" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                            <label for="general-guests" class="block text-xs uppercase tracking-wider text-inkMuted mb-2">
                                 Número de personas
                             </label>
                             <select id="general-guests"
-                                class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold">
+                                class="w-full rounded-xl border border-nightBorder bg-night px-4 py-3 text-sm text-inkLight focus:outline-none focus:border-gold">
                                 <option value="1 persona">1 persona</option>
                                 <option value="2 personas">2 personas</option>
                                 <option value="3 personas">3 personas</option>
@@ -555,11 +575,11 @@
                     </div>
 
                     <div>
-                        <label for="general-note" class="block text-xs uppercase tracking-wider text-taupe mb-2">
+                        <label for="general-note" class="block text-xs uppercase tracking-wider text-inkMuted mb-2">
                             Mensaje para los novios (Opcional)
                         </label>
                         <textarea id="general-note" rows="2" placeholder="¡Felicidades Isaac y Daniela!"
-                            class="w-full rounded-xl border border-sand bg-ivory/50 px-4 py-3 text-sm focus:outline-none focus:border-gold"></textarea>
+                            class="w-full rounded-xl border border-nightBorder bg-night px-4 py-3 text-sm text-inkLight placeholder-inkMuted/60 focus:outline-none focus:border-gold"></textarea>
                     </div>
 
                     <button onclick="sendGeneralWhatsApp()"
@@ -570,7 +590,7 @@
                 </div>
 
                 <!-- Notificación interna en lugar de alert() -->
-                <div id="rsvp-feedback" class="hidden mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs text-center"></div>
+                <div id="rsvp-feedback" class="hidden mt-4 p-3 rounded-xl bg-red-950/70 border border-red-500/40 text-red-200 text-xs text-center"></div>
             </div>
         </div>
     </section>
@@ -629,7 +649,7 @@
     <!-- ========================================== -->
     <!-- PIE DE PÁGINA / FOOTER                     -->
     <!-- ========================================== -->
-    <footer class="bg-charcoal text-sand/80 py-12 px-4 text-center">
+    <footer class="bg-night border-t border-nightBorder text-sand/80 py-12 px-4 text-center">
         <h2 class="font-serif text-3xl text-white mb-2">Isaac <span class="text-gold italic">&amp;</span> Daniela</h2>
         <p class="text-xs uppercase tracking-[0.25em] text-gold mb-6">14 • 03 • 2027</p>
         <p class="text-xs text-sand/60 max-w-md mx-auto">
@@ -638,7 +658,7 @@
     </footer>
 
     <!-- Toast de Notificación Global -->
-    <div id="toast-notification" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-charcoal text-white border border-gold px-5 py-3 rounded-full shadow-2xl text-xs tracking-wide hidden items-center gap-2">
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-nightCard text-inkLight border border-gold px-5 py-3 rounded-full shadow-2xl text-xs tracking-wide hidden items-center gap-2">
         <i class="fas fa-check-circle text-gold"></i>
         <span id="toast-message">Enlace copiado al portapapeles</span>
     </div>
@@ -765,15 +785,15 @@
             if (!btn || !icon || !text) return;
 
             if (playing) {
-                btn.classList.add('music-playing', 'bg-gold', 'text-white');
-                btn.classList.remove('bg-white/90', 'text-charcoal');
+                btn.classList.add('music-playing', 'bg-gold', 'text-night');
+                btn.classList.remove('bg-nightCard/95', 'text-inkLight');
                 icon.classList.remove('text-gold', 'fa-music');
-                icon.classList.add('text-white', 'fa-pause');
+                icon.classList.add('text-night', 'fa-pause');
                 text.textContent = "Pausar";
             } else {
-                btn.classList.remove('music-playing', 'bg-gold', 'text-white');
-                btn.classList.add('bg-white/90', 'text-charcoal');
-                icon.classList.remove('text-white', 'fa-pause');
+                btn.classList.remove('music-playing', 'bg-gold', 'text-night');
+                btn.classList.add('bg-nightCard/95', 'text-inkLight');
+                icon.classList.remove('text-night', 'fa-pause');
                 icon.classList.add('text-gold', 'fa-music');
                 text.textContent = "Música";
             }
@@ -957,12 +977,12 @@
 
                     currentGuestsArray.forEach((guest) => {
                         const item = document.createElement('label');
-                        item.className = "flex items-center justify-between p-3 bg-white rounded-xl border border-sand cursor-pointer hover:border-gold transition";
+                        item.className = "flex items-center justify-between p-3 bg-nightCard rounded-xl border border-nightBorder cursor-pointer hover:border-gold transition";
                         item.innerHTML = `
-                            <span class="text-sm font-medium text-charcoal">${guest}</span>
+                            <span class="text-sm font-medium text-inkLight">${guest}</span>
                             <div class="flex items-center gap-2">
-                                <input type="checkbox" checked value="${guest}" class="guest-checkbox w-5 h-5 accent-[#7A8B76] rounded cursor-pointer">
-                                <span class="text-xs text-sage font-medium">Asiste</span>
+                                <input type="checkbox" checked value="${guest}" class="guest-checkbox w-5 h-5 accent-[#C5A880] rounded cursor-pointer">
+                                <span class="text-xs text-gold font-medium">Asiste</span>
                             </div>
                         `;
                         listContainer.appendChild(item);
@@ -1171,7 +1191,7 @@
                 thumbBtn.className = `carousel-thumb w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition-all shrink-0 ${
                     idx === 0 ? 'border-gold scale-105 shadow-md opacity-100' : 'border-transparent opacity-60 hover:opacity-90'
                 }`;
-                thumbBtn.innerHTML = `<img src="${photo.url}" alt="Miniatura ${idx + 1}" onerror="this.src='https://placehold.co/100x100/EFECE6/6E6A63?text=${idx + 1}'" class="w-full h-full object-cover">`;
+                thumbBtn.innerHTML = `<img src="${photo.url}" alt="Miniatura ${idx + 1}" onerror="this.src='https://placehold.co/100x100/1C1B18/C5A880?text=${idx + 1}'" class="w-full h-full object-cover photo-film-filter">`;
                 thumbsContainer.appendChild(thumbBtn);
             });
 
