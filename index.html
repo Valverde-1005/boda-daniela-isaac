@@ -133,9 +133,217 @@
         #carousel-touch-area > div {
             z-index: 3;
         }
+
+        /* ========================================== */
+        /* SOBRE ELEGANTE DE APERTURA                 */
+        /* ========================================== */
+        #envelope-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at center, #221f1a 0%, #0d0c0a 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.9s ease, visibility 0.9s ease;
+        }
+
+        #envelope-overlay.opened {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            width: min(90vw, 390px);
+            height: 260px;
+            perspective: 1200px;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope-wrapper:hover {
+            transform: scale(1.02);
+        }
+
+        .envelope-back {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, #1f1d19, #151411);
+            border: 1px solid rgba(197, 168, 128, 0.35);
+            border-radius: 12px;
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        /* Tarjeta interior que asoma y sube al abrir */
+        .envelope-letter {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            top: 14px;
+            bottom: 14px;
+            background: linear-gradient(160deg, #faf8f5 0%, #efeae1 100%);
+            color: #2c2c2c;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 168, 128, 0.65);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px;
+            z-index: 2;
+            transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .envelope-wrapper.is-open .envelope-letter {
+            transform: translateY(-95px);
+        }
+
+        /* Solapas laterales e inferior */
+        .envelope-pocket {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .envelope-pocket::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, #27241e 0%, #1d1b17 100%);
+            clip-path: polygon(0 0, 52% 52%, 0 100%);
+            border-left: 1px solid rgba(197, 168, 128, 0.25);
+        }
+
+        .envelope-pocket::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(225deg, #27241e 0%, #1d1b17 100%);
+            clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+        }
+
+        .envelope-bottom-flap {
+            position: absolute;
+            inset: 0;
+            z-index: 4;
+            pointer-events: none;
+            background: linear-gradient(0deg, #23201b 0%, #191714 100%);
+            clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+            border-radius: 0 0 12px 12px;
+            filter: drop-shadow(0 -3px 6px rgba(0, 0, 0, 0.35));
+        }
+
+        /* Solapa superior que se abre en 3D */
+        .envelope-top-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 62%;
+            z-index: 5;
+            transform-origin: top center;
+            transform: rotateX(0deg);
+            transition: transform 0.75s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(180deg, #2c2822 0%, #1f1c18 100%);
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            border-top: 1px solid rgba(197, 168, 128, 0.45);
+            filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+        }
+
+        .envelope-wrapper.is-open .envelope-top-flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Sello de cera dorado */
+        .wax-seal {
+            position: absolute;
+            top: 56%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 6;
+            width: 68px;
+            height: 68px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 30% 30%, #e5cfa8, #c5a880 55%, #8f7248 100%);
+            border: 2px solid rgba(255, 248, 230, 0.55);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 2px 6px rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            color: #1c1914;
+            font-weight: 700;
+            font-size: 1.05rem;
+            letter-spacing: 0.06em;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .envelope-wrapper.is-open .wax-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.75);
+        }
+
+        @keyframes seal-pulse {
+            0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 0 rgba(197, 168, 128, 0.45); }
+            50% { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 12px rgba(197, 168, 128, 0); }
+        }
+        .wax-seal-pulse {
+            animation: seal-pulse 2.2s infinite ease-in-out;
+        }
     </style>
 </head>
-<body class="font-sans antialiased bg-night text-inkLight selection:bg-gold selection:text-night">
+<body class="font-sans antialiased bg-night text-inkLight selection:bg-gold selection:text-night overflow-hidden">
+
+    <!-- ========================================== -->
+    <!-- PANTALLA DE APERTURA: SOBRE ELEGANTE       -->
+    <!-- ========================================== -->
+    <div id="envelope-overlay" onclick="openEnvelope()" role="button" aria-label="Toca para abrir la invitación">
+        <p class="uppercase tracking-[0.35em] text-[11px] sm:text-xs text-gold/90 mb-2 font-light">
+            Nuestra Boda
+        </p>
+        <p id="envelope-guest-greeting" class="hidden font-serif italic text-lg sm:text-xl text-sand/90 mb-6 px-4 text-center max-w-md">
+            <!-- Se llena automáticamente si viene #invitados= -->
+        </p>
+
+        <div id="envelope-wrapper" class="envelope-wrapper mt-2">
+            <div class="envelope-back"></div>
+
+            <!-- Tarjeta interior -->
+            <div class="envelope-letter">
+                <span class="text-[9px] uppercase tracking-[0.3em] text-goldDark font-semibold mb-1">14 de Marzo, 2027</span>
+                <h2 class="font-serif text-3xl sm:text-4xl text-charcoal leading-none">
+                    Isaac <span class="italic text-goldDark font-light">&amp;</span> Daniela
+                </h2>
+                <div class="w-12 h-[1px] bg-gold my-3"></div>
+                <p class="font-serif italic text-xs sm:text-sm text-taupe">
+                    Con la bendición de Dios y nuestros padres
+                </p>
+            </div>
+
+            <div class="envelope-pocket"></div>
+            <div class="envelope-bottom-flap"></div>
+            <div class="envelope-top-flap"></div>
+
+            <!-- Sello de cera -->
+            <div class="wax-seal wax-seal-pulse">
+                I &amp; D
+            </div>
+        </div>
+
+        <p class="mt-10 text-xs uppercase tracking-[0.28em] text-inkMuted animate-pulse flex items-center gap-2">
+            <i class="fas fa-hand-pointer text-gold"></i>
+            <span>Toca el sobre para abrir</span>
+        </p>
+    </div>
 
     <!-- Reproductor Invisible de YouTube (Teddy Swims - You're Still The One) -->
     <div id="yt-audio-player" class="hidden pointer-events-none" aria-hidden="true"></div>
@@ -962,6 +1170,13 @@
 
                     banner.classList.remove('hidden');
 
+                    // Mostrar saludo personalizado también en el sobre inicial
+                    const envelopeGreeting = document.getElementById('envelope-guest-greeting');
+                    if (envelopeGreeting) {
+                        envelopeGreeting.textContent = `Para: ${formatNamesGrammar(currentGuestsArray)}`;
+                        envelopeGreeting.classList.remove('hidden');
+                    }
+
                     // Cambiar formulario RSVP al modo individual
                     document.getElementById('rsvp-general-mode').classList.add('hidden');
                     document.getElementById('rsvp-personalized-mode').classList.remove('hidden');
@@ -1296,6 +1511,35 @@
             }, { threshold: 0.12 });
 
             document.querySelectorAll('.fade-in-up').forEach(el => observer.observe(el));
+        }
+
+        // ------------------------------------------
+        // 7. APERTURA DEL SOBRE ELEGANTE + AUDIO
+        // ------------------------------------------
+        let envelopeAlreadyOpened = false;
+
+        function openEnvelope() {
+            if (envelopeAlreadyOpened) return;
+            envelopeAlreadyOpened = true;
+
+            const wrapper = document.getElementById('envelope-wrapper');
+            const overlay = document.getElementById('envelope-overlay');
+
+            // 1. Iniciar la música inmediatamente aprovechando el clic/toque del usuario
+            if (ytReady && ytPlayer && !isPlaying && !userManuallyPaused) {
+                attemptAutoPlay();
+            }
+
+            // 2. Animar la solapa y la tarjeta interior del sobre
+            if (wrapper) {
+                wrapper.classList.add('is-open');
+            }
+
+            // 3. Desvanecer el sobre y liberar el scroll de la invitación
+            setTimeout(() => {
+                if (overlay) overlay.classList.add('opened');
+                document.body.classList.remove('overflow-hidden');
+            }, 950);
         }
 
         // Inicializar todo al cargar la ventana y al cambiar el hash
