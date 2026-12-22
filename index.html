@@ -1285,14 +1285,32 @@
             return `${getBaseUrl()}#invitados=${encodeURIComponent(joined)}`;
         }
 
-        function copyTextToClipboard(text) {
+        function buildInviteMessage(namesArray) {
+            const label = formatNamesGrammar(namesArray);
+            const url = buildInviteUrl(namesArray);
+            const isPlural = namesArray.length > 1;
+            const saludo = isPlural ? `Queridos ${label}` : `Querido/a ${label}`;
+            const verbo = isPlural ? `estén` : `estés`;
+            const acompanar = isPlural ? `acompañarnos` : `acompañarnos`;
+
+            return `${saludo}, 💍✨\n\nCon el corazón lleno de alegría e ilusión, queremos invitarles a compartir uno de los días más importantes de nuestras vidas: ¡nos casamos! Su cariño y presencia son muy especiales para nosotros, y nos haría inmensamente felices que ${verbo} presentes para celebrar juntos este nuevo capítulo el domingo 14 de marzo de 2027.\n\nCon todo nuestro amor, Isaac y Daniela 🤍\n\nAquí pueden abrir su invitación personalizada:\n${url}`;
+        }
+
+        function copyTextToClipboard(text, customMessage) {
             const tempInput = document.createElement('textarea');
             tempInput.value = text;
             document.body.appendChild(tempInput);
             tempInput.select();
             document.execCommand('copy');
             document.body.removeChild(tempInput);
-            showToast("¡Enlace copiado listo para pegar en WhatsApp!");
+            showToast(customMessage || "¡Mensaje y enlace copiados para WhatsApp!");
+        }
+
+        function copyInviteByIndex(index) {
+            const group = PRELOADED_GUEST_GROUPS[index];
+            if (!group) return;
+            const message = buildInviteMessage(group);
+            copyTextToClipboard(message, "¡Mensaje personalizado y enlace copiados!");
         }
 
         function copyGiftDetail(value, customToastMessage) {
@@ -1312,11 +1330,11 @@
                 return;
             }
             const names = raw.split(',').map(n => n.trim()).filter(Boolean);
-            const url = buildInviteUrl(names);
+            const message = buildInviteMessage(names);
             
-            document.getElementById('custom-single-url').textContent = url;
+            document.getElementById('custom-single-url').textContent = message;
             document.getElementById('custom-single-result').classList.remove('hidden');
-            copyTextToClipboard(url);
+            copyTextToClipboard(message, "¡Mensaje personalizado y enlace copiados!");
         }
 
         function renderPreloadedAdminList() {
@@ -1347,7 +1365,7 @@
                            class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-sand transition">
                             <i class="fas fa-eye text-xs"></i>
                         </a>
-                        <button onclick="copyTextToClipboard('${url}')"
+                        <button onclick="copyInviteByIndex(${index})"
                            class="bg-gold hover:bg-goldDark text-charcoal font-semibold text-xs px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
                             <i class="fas fa-copy"></i>
                             <span>Copiar</span>
